@@ -1,0 +1,1359 @@
+Issue Type,Issue key,Issue id,Summary,Priority,Status,Assignee,Assignee Id,Sprint,Sprint.1,Sprint.2,Sprint.3,Sprint.4,Fix versions,Fix versions.1,Description,Created,Summary_AI
+Error ,PIAORDERS-3512,41475,Ordenamiento en la visualización de Productos,Highest,En proceso,Arlenys Figueiras,712020:560b3507-f18f-4708-8136-19e9e8c2858c,Sprint 28,Sprint 29,Sprint 30,Sprint 31,Sprint 63,,,"Se debe considerar visualizar los productos según el siguiente criterio:
+
+*Considerar que son dos grupos de Ordenamiento:*
+
+1.Primer grupo son todos los productos con stock disponible y pocas unidades.
+2.Segundo, vienen los sin stock y en ranking.
+
+*Criterio de aceptación:*
+
+Esto aplica para todas las páginas donde se muestran los productos, respuesta en la búsqueda, en la navegación de las categorías, navegación de la familia, navegación en los subconjuntos de productos del Home Page, Top de productos y las novedades cada vez que ingrese el cliente.
+
+Para la PLP una lista de productos tiene que aplicar siempre esta lógica.
+
+**Considerar que este ordenamiento, se debe sumar a las pruebas de regresión QA Automatizado.*",20/Mar/26 12:30 PM,"El ordenamiento actual de los productos en todas las páginas de visualización es incorrecto. Se debe priorizar la muestra de productos con stock disponible y pocas unidades, seguido de productos sin stock según su ranking. Esta lógica debe ser implementada y añadida a las pruebas de regresión automatizadas. DEPENDENCIA: SAP."
+Error ,PIAORDERS-3511,41441,Problema en mantenedor de usuarios – gestión de direcciones,Highest,Deployado PRD.,Jonatan Terrazas,63a07c964bc858b303cb35cb,Sprint 63,,,,,HOTFIX Problema de mantenedor de usuarios direcciones,,"*Descripción:*
+Se detecta un error en el mantenedor de usuarios al momento en que un usuario con perfil administrador intenta gestionar direcciones (agregar o eliminar) dentro de los permisos de otro usuario.
+
+*Comportamiento actual:*
+Al ingresar a la configuración de direcciones de un usuario, se visualizan todos los ID de clientes asociados a ICBFS, en lugar de mostrar únicamente las direcciones correspondientes al cliente específico del usuario.
+
+Además:
+
+* Ninguna de estas direcciones aparece seleccionada.
+* El usuario PIA no tiene permisos asociados a dichas direcciones.
+* El usuario administrador no puede realizar modificaciones (ni agregar ni eliminar direcciones), ya que no se despliegan correctamente las direcciones correspondientes al ID de cliente que se está gestionando.
+
+*Resultado esperado:*
+El sistema debe mostrar únicamente las direcciones asociadas al ID de cliente correspondiente al usuario.
+El usuario administrador debe poder:
+
+* Visualizar correctamente las direcciones del usuario.
+* Agregar o eliminar direcciones dentro de sus permisos sin inconvenientes.
+
+*Impacto:*
+Este error impide la correcta administración de permisos de direcciones, afectando la gestión de usuarios y limitando la operación del perfil administrador.
+
+
+
+dejo evidencia 
+
+!20260319-2040-00.8804279.mp4|width=921,alt=""20260319-2040-00.8804279.mp4""!",19/Mar/26 5:38 PM,"Los usuarios administradores no pueden gestionar (agregar/eliminar) direcciones para otros usuarios. Al intentar hacerlo, el sistema muestra todos los ID de clientes ICBFS en lugar de las direcciones específicas del usuario, impidiendo la correcta visualización y modificación."
+Error ,PIAORDERS-3510,41408,No permitir la doble llamada a la creación de cliente B2B,High,En proceso,Renzo Condori,712020:2a05538a-cce2-4b9f-8a35-253040ff1f9a,Sprint 63,,,,,,,"*PIA:*
+
+Se detecto una doble llamada en el servicio de creación de cliente B2B bajo el autoenrolamiento, evidencia del POD:
+
+!image-20260319-193504.png|width=955,alt=""image-20260319-193504.png""!
+
+Consideración: Se debe detectar la causa raíz.
+
+Antecedentes: El formulario de autoenrolamiento actualmente cuenta con captcha, si existiera otra petición con el mismo token, este no lo permite.
+
+*SAP:*
+
+En SAP sería solo validar que el RUT no exista (Fix aplicado, está asociado a la validación del RUT) Ya en PRODUCCIÓN solución SAP 19-03-2026 / 17:30 horas.
+
+*Antecedentes SAP:*
+
+La validación de RUT se rompió, cuando agregamos esta separación entre no crear un cliente, si el cliente está creado en B2C, que no se pueda, crear en B2B.",19/Mar/26 4:30 PM,Se detecta una doble llamada en el servicio de creación de cliente B2B bajo el autoenrolamiento. Este problema está relacionado con una validación de RUT rota en SAP que permitía la creación de clientes B2B duplicados o existentes en B2C. DEPENDENCIA: SAP
+Error ,PIAORDERS-3506,41242,Problema con las notificaciones de pedidos facturados,Medium,To Do,Gonzalo Esteban Doren Collins,712020:8395d9eb-af5a-43aa-a8b4-9ec2fe913543,Sprint 63,,,,,,,"Se detecta, que existen eventos de pedidos facturados que no están llegando las notificaciones. Se revisa con David la tabla *icbfs-hub-order-processing-stats-prod* de todos los pedidos procesados para las notificaciones y según primer análisis sucede solo con los corporativos, ahora se deberá validar con el equipo SAP el proceso que envía los eventos de pedidos para notificación considerando si solo ocurre con los corporativos y no con clientes.",12/Mar/26 5:25 PM,Las notificaciones para eventos de pedidos facturados no se están generando. Se ha observado que el problema afecta exclusivamente a los pedidos corporativos. Se requiere validar con el equipo de SAP el proceso de envío de estos eventos. DEPENDENCIA: SAP
+Error ,PIAORDERS-3504,41143,Error en la paginación mediante el buscador,Medium,Listo Desarrollo,giraldo.contreras,712020:e72901e7-26f0-4c8b-99ae-8e2ddf91a188,Sprint 63,,,,,,,"Se detecta que al realizar una búsqueda, desde el buscador se corrompe la paginación, impidiendo la correcta navegación entre resultados.
+
+Se asocia Task por relación a este issue encontrado en Producción: “Implementación de Filtro para Precios en Cero en el Frontend” ticket [https://2brains.atlassian.net/browse/PIAORDERS-2073?search_id=33c50acf-c701-4e7a-bf46-82191222a9c6&referrer=quick-find|https://2brains.atlassian.net/browse/PIAORDERS-2073?search_id=33c50acf-c701-4e7a-bf46-82191222a9c6&referrer=quick-find|smart-link] 
+
+Evidencia:
+
+!pagina final buscador.mov|width=995,alt=""pagina final buscador.mov""!",10/Mar/26 3:46 PM,"Al realizar una búsqueda desde el buscador, la paginación se corrompe, impidiendo la correcta navegación entre los resultados. Este problema está asociado a la implementación del filtro para precios en cero en el frontend."
+Error ,PIAORDERS-3503,41110,Error en funcionamiento de banners versión V1 en mantenedor de banners,High,Validación QA,alexander.burgos,712020:bd400d57-6b33-41e6-9abd-1de5cb9fbf58,Sprint 62,Sprint 63,,,,,,"*Descripción:*
+Se detecta un problema en el *mantenedor de banners*, específicamente con los *banners configurados en versión V1*. Actualmente, al configurar un banner V1 con alguna funcionalidad de navegación (categoría, familia, marca o subconjunto de SKU), el banner no ejecuta ninguna acción al hacer clic.
+
+Esto provoca que los banners visibles para los usuarios no redirijan a los destinos configurados.
+
+*Comportamiento esperado:*
+Al hacer clic en un banner configurado en versión V1, el sistema debería redirigir al destino definido en la configuración (categoría, familia, marca o subconjunto de SKU).
+
+*Comportamiento actual:*
+Los banners se visualizan correctamente, pero *no ejecutan ninguna acción ni redirección* al hacer clic.
+
+*Pasos para reproducir:*
+
+# Ingresar al *mantenedor de banners*.
+# Crear o editar un banner en *versión V1*.
+# Configurar una acción (categoría, familia, marca o subconjunto de SKU).
+# Guardar la configuración.
+# Visualizar el banner en el sitio.
+# Hacer clic en el banner.
+
+*Resultado actual:*
+El banner no realiza ninguna acción.
+
+*Impacto:*
+Los banners configurados en V1 no cumplen su funcionalidad de redirección, afectando la navegación y la gestión de contenidos promocionales en la plataforma.",09/Mar/26 2:28 PM,"Los banners configurados en versión V1 a través del mantenedor no ejecutan ninguna acción de redirección al hacer clic, impidiendo que los usuarios sean dirigidos a los destinos configurados (categoría, familia, marca o SKU)."
+Error ,PIAORDERS-3496,41007,Se detectaron imágenes duplicadas de productos en PIA,High,Done,Gonzalo Esteban Doren Collins,712020:8395d9eb-af5a-43aa-a8b4-9ec2fe913543,Sprint 62,Sprint 63,,,,,,"Se detectaron imágenes duplicadas de productos en el catálogo.
+
+SKU: 104344660
+
+!image-20260305-150356.png|width=666,alt=""image-20260305-150356.png""!
+
+!image-20260305-150632.png|width=666,alt=""image-20260305-150632.png""!
+
+*Según análisis realizado, la duplicidad de las imágenes fueron pruebas del equipo SAP, ya que solo existe un Asset de Imgix, por tanto cuando cargas imágenes se cargan en QA también aplica en Producción.*",05/Mar/26 12:13 PM,"Se detectaron imágenes duplicadas de productos en el catálogo (ej. SKU 104344660). El análisis indica que esto fue resultado de pruebas del equipo SAP, debido a que un solo Asset de Imgix implica que las cargas en QA se reflejen también en Producción. DEPENDENCIA: SAP, Imgix."
+Error ,PIAORDERS-3495,40974,Caché de imágenes en PIA.,High,Aprobado QA,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 63,,,,,,"Se debe validar el porqué no se están visualizando las imágenes actualizadas en PIA, en el primer análisis con el equipo, se aprecia que el navegador ya cuenta con un caché propio local, esto permite que las imágenes carguen más rápido pero no actualizadas.
+
+SKU para análisis:
+
+104550380
+104550390
+104550400
+104344660
+104550770
+104534980
+
+Por favor considerar esté ticket “*Verificar caché de las imágenes en el catálogo de Productos”* [https://2brains.atlassian.net/browse/PIAORDERS-2606?search_id=e9652e25-c0ce-4f97-8748-c2a713238eaf&referrer=quick-find|https://2brains.atlassian.net/browse/PIAORDERS-2606?search_id=e9652e25-c0ce-4f97-8748-c2a713238eaf&referrer=quick-find|smart-link] 
+
+Análisis del 05/03: Caché en el Request de la imagen link directo imagen [https://icbfs-products.imgix.net/104534380_UN/main.jpg|https://icbfs-products.imgix.net/104534380_UN/main.jpg]
+
+*Imagen en PRD no se actualiza, equipo Jocelyn López.*
+
+!image-20260305-143941.png|width=995,alt=""image-20260305-143941.png""!
+
+*Imagen en PRD actualizada, equipo Giraldo Contreras*
+
+!image-20260305-144113.png|width=640,alt=""image-20260305-144113.png""!",05/Mar/26 10:55 AM,"Las imágenes de productos actualizadas no se visualizan en PIA, ya que el navegador carga versiones antiguas desde su caché, impidiendo la correcta visualización del contenido más reciente. DEPENDENCIA: Imgix"
+Error ,PIAORDERS-3494,40941,Duplicidad de clientes por cambios de holding en PIA,High,Deployado PRD.,Aracelli Escobar,712020:979077a7-1ac9-4cea-b794-4490bc79ab49,Sprint 62,Sprint 63,,,,,,"h2. 📌 Descripción del Error
+
+Se detecta en PIA la duplicidad de registros de clientes pertenecientes a un holding.
+
+Cuando un cliente presenta una modificación en su holding (por ejemplo, cambio de holding), el sistema en Opensearch interpreta esta actualización como un nuevo registro en lugar de sobrescribir el registro existente.
+
+Como consecuencia, se generan múltiples registros asociados al mismo ID de cliente, pudiendo duplicarse tantas veces como modificaciones de holding tenga el cliente.
+
+h2. 🔎 Comportamiento Actual
+
+* Ante un cambio de holding, Opensearch crea un nuevo registro del cliente.
+* En PIA se visualiza el mismo ID de cliente repetido múltiples veces.
+* Se generan inconsistencias en la información asociada al cliente.
+* Se presentan errores en la visualización y asignación de precios.
+
+h2. ✅ Comportamiento Esperado
+
+* Ante un cambio de holding, el sistema debe actualizar (sobrescribir) el registro existente del cliente.
+* No deben generarse registros adicionales con el mismo ID de cliente.
+* En PIA debe existir un único registro por ID de cliente.
+* Los precios mostrados deben corresponder únicamente a la configuración vigente del cliente según su holding actual.
+
+h2. 🚨 Impacto
+
+# Confusión para el cliente al visualizar su ID duplicado en PIA.
+# Riesgo comercial por visualización incorrecta de precios.
+
+h2. ✔️ Criterios de Corrección
+
+# Las actualizaciones de holding deben modificar el registro existente y no generar uno nuevo en Opensearch.
+# Una vez aplicado el fix, no deben visualizarse IDs duplicados en PIA.
+# Los precios deben mostrarse correctamente según el holding vigente del cliente.",04/Mar/26 4:51 PM,"Se detecta duplicidad de clientes en PIA debido a que Opensearch crea un nuevo registro cada vez que un cliente cambia de holding, en lugar de sobrescribir el existente. Esto genera múltiples registros para el mismo ID de cliente, causando inconsistencias y errores en la visualización de precios."
+Error ,PIAORDERS-3491,40530,Error en logo en comprobante para pagos OneClick,High,Validación QA,alexander.burgos,712020:bd400d57-6b33-41e6-9abd-1de5cb9fbf58,Sprint 62,Sprint 63,,,,,,"Se detectó un error en el mensaje del comprobante de pedido (Check Out) para todas las compras pagadas mediante *OneClick*, tanto en versión *mobile* como *desktop*.
+
+Actualmente, cuando un cliente paga con OneClick, el mensaje mostrado es correcto (mensaje de éxito), ya que el pago se realiza en línea y de forma inmediata. Sin embargo, el ícono que acompaña el mensaje es incorrecto, ya que se visualiza un logo de alerta asociado a “pedido bloqueado”, lo que puede generar confusión en el cliente.
+
+Se requiere corregir el ícono para que sea consistente con el mensaje de confirmación exitosa del pedido.
+
+Dejo evidencia
+
+!image-20260227-134511.png|width=921,alt=""image-20260227-134511.png""!
+
+!image-20260227-134519.png|width=921,alt=""image-20260227-134519.png""!",27/Feb/26 10:40 AM,"El comprobante de pedido para pagos OneClick (mobile y desktop) muestra un ícono de alerta (""pedido bloqueado"") en lugar de un ícono de éxito, generando confusión en el cliente. Se necesita corregir el ícono para que sea consistente con la confirmación de pago exitoso."
+Error ,PIAORDERS-3482,40316,Carga de descuento aplicado a la CJ,Highest,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,,,,,,,,"Cliente FS52238-1 realiza la compra de este SKU 104548170, la compra es por la Caja de 6 KG, pero al cliente le llega por 1 KG. 
+
+Se detecta que el campo Price en UnitMeasure no está presente en PRODUCCIÓN. Se realiza el ajuste a nivel de negocio, cargando el precio / descuento sobre el kilo del producto y NO a la caja para esto peso variable.
+
+!image-20260224-155711.png|width=890,alt=""image-20260224-155711.png""!
+
+!image-20260224-155906.png|width=890,alt=""image-20260224-155906.png""!",24/Feb/26 12:51 PM,"El cliente recibió 1 KG de un SKU comprado como caja de 6 KG. Esto se debe a la ausencia del campo ""Price"" en ""UnitMeasure"" en producción, afectando la correcta aplicación de precios/descuentos en productos de peso variable."
+Error ,PIAORDERS-3473,40167,Campo “Apellido” no se envía a SAP al crear nueva dirección (B2C),Medium,En proceso,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 61,Sprint 63,,,,,"Se detecta que al crear una nueva dirección desde PIA para clientes B2C, el campo *“Apellido”* no está siendo enviado correctamente a SAP.
+
+La dirección se crea en PIA, pero la información del apellido no se refleja en SAP, quedando el registro incompleto.
+
+h3. *Resultado esperado*
+
+Al crear una nueva dirección en PIA, todos los campos ingresados (incluyendo “Apellido”) deben enviarse y registrarse correctamente en SAP.
+
+h3. *Resultado actual*
+
+El campo “Apellido” no llega a SAP, generando inconsistencia entre la información registrada en PIA y la almacenada en SAP.
+
+h3. *Impacto*
+
+* Información incompleta en SAP.
+* Posibles problemas en procesos logísticos o facturación.
+* Inconsistencia de datos entre sistemas.
+
+BC1241-2
+
+!image-20260219-175328.png|width=921,alt=""image-20260219-175328.png""!",19/Feb/26 2:51 PM,"Al crear una nueva dirección B2C en PIA, el campo 'Apellido' no se envía correctamente a SAP, lo que resulta en información incompleta e inconsistente en el sistema SAP. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3469,40127,Problema con la creación de dirección de un cliente b2c,Highest,Deployado PRD.,Jonatan Terrazas,63a07c964bc858b303cb35cb,Sprint 62,Sprint 63,,,,v1.0.15-rc1 Autoenrolamiento y Fix de Direcciones,,"Al crear una dirección nueva para un cliente ya existente no se pudo crearla, referencia a google georeferencia, error 500.
+
+Region: Los Lagos
+
+Comuna: Puerto Octay
+
+La dirección es: El Olivillo Ruta U675 km, Loteo vistias del Rupanco, sitio 3.
+
+Aca el request en cuestión:
+
+curl '[https://l755pdv1zg.execute-api.us-east-1.amazonaws.com/V1/business/BC3/business-address|https://l755pdv1zg.execute-api.us-east-1.amazonaws.com/V1/business/BC3/business-address]' \
+
+  -H 'accept: application/json, text/plain, */*' \
+
+  -H 'accept-language: es-419,es;q=0.9' \
+
+  -H 'authorization: Bearer eyJraWQiOiJ2QmFGYkRTSWc2VERmdVVEdXZWaGFcL3ZYc0RPUGowOWIweFN3TDQ5TDMrUT0iLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIwNDY4NzRhOC1mMGYxLTcwNjgtYTA0Yy05NWYzODg4ZTk4YTAiLCJjb2duaXRvOmdyb3VwcyI6WyJjdXN0b21lciJdLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9EWjRKRG1DT2giLCJjbGllbnRfaWQiOiI1MzY0MmdrOW5lZjVlamM4M3ZhZnU4ajl0YiIsIm9yaWdpbl9qdGkiOiIwNWZjMmVmYy0xYmY5LTRkODYtYjI4Zi1hNGZmN2YyMGY1OGQiLCJldmVudF9pZCI6Ijk0YTNiODc3LWJjYTItNDQ2MS04NzZiLWQ1MzI4NWY4YTAwYSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3NzE0NDY5MzQsImV4cCI6MTc3MTQ1NDEzNSwiaWF0IjoxNzcxNDQ2OTM1LCJqdGkiOiJhYmIwYThkMi01OTNjLTQwOGMtYjRiZC1iZmRlYTU5Y2U3MDkiLCJ1c2VybmFtZSI6IjA0Njg3NGE4LWYwZjEtNzA2OC1hMDRjLTk1ZjM4ODhlOThhMCJ9.WoEDYqzj82GfPQWj3-pld_VCV8zUKFDN2nj-XLeRncP22sy5Yid09d4dJFq2SKMGE7N7c-BswXRbRi2eGwIvtp15Ndqi6IB_CG07N38Y1he1nMoDMd26xQ5FMCeibWkdh5Jn03FlIuyg6ataWHbiO-JNprqv6ckqGKlN4-999wF3--yAOs3BkMD3rfP9EpjEinbtu5pTVH2OhzX4m5fhunLIUf3lF53DTL8nMIYfJQ7uHxo3Trn2sytKMc2SE5r_eL_JHTHYDJ_adAxiSHTcut3mL_TBLVypDsuot8Fe8k9SmAaFmCzDsyJhmaDedTKqtf4in_ubB3iawhG0Ru1kWQ' \
+
+  -H 'content-type: application/json' \
+
+  -H 'origin: [https://www.pia.icbfs.cl|https://www.pia.icbfs.cl|smart-link] ' \
+
+  -H 'priority: u=1, i' \
+
+  -H 'referer: [https://www.pia.icbfs.cl/|https://www.pia.icbfs.cl/|smart-link] ' \
+
+  -H 'sec-ch-ua: ""Not(A:Brand"";v=""8"", ""Chromium"";v=""144"", ""Google Chrome"";v=""144""' \
+
+  -H 'sec-ch-ua-mobile: ?1' \
+
+  -H 'sec-ch-ua-platform: ""Android""' \
+
+  -H 'sec-fetch-dest: empty' \
+
+  -H 'sec-fetch-mode: cors' \
+
+  -H 'sec-fetch-site: cross-site' \
+
+  -H 'user-agent: Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36' \
+
+  --data-raw '{""userId"":""046874a8-f0f1-7068-a04c-95f3888e98a0"",""address"":""Loteo vistias del Rupanco, sitio 3"",""street"":""El Olivillo Ruta U675 km 7.600"",""communeId"":""CMN10302"",""regionId"":""10"",""cityId"":4552,""coordinates"":{""latitude"":-40.86975289999999,""longitude"":-72.51285419999999}}'",19/Feb/26 9:07 AM,"Al intentar crear una nueva dirección para un cliente B2C existente, la operación falla con un Error 500. El problema parece estar relacionado con la georeferenciación de Google al procesar la dirección proporcionada."
+Error ,PIAORDERS-3467,40093,No se respeta Jerarquía de Precios en PIA,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 62,Sprint 61,,,,PR_165  Precio Descuento por Unidad de Medida,,"Actualmente PIA no está respetando la jerarquía funcional de precios definida en las tablas de precios de DynamoDB ({{prices-1/2/3/4/5/6-prod}}).
+Para el cliente *FS31911* y el SKU *104523150*, el sistema está tomando directamente un precio de una tabla menos específica (equivalente a “tabla 8”) en lugar de priorizar el precio específico a nivel cliente/producto (“tabla 1”), incumpliendo el orden de resolución esperado.
+
+La jerarquía que debe respetarse, según el análisis funcional de precios, descuentos y recargos descrito en:
+[https://icbfood.atlassian.net/wiki/spaces/MFS/pages/232423433/An+lisis+de+Precios+Descuentos+y+Recargos|https://icbfood.atlassian.net/wiki/spaces/MFS/pages/232423433/An+lisis+de+Precios+Descuentos+y+Recargos|smart-link]
+es, conceptualmente:
+
+# Tablas específicas por *cliente + producto* ({{prices-1-prod}}, {{prices-2-prod}}, {{prices-3-prod}})
+# Luego precios por *jerarquía de producto + producto + oficina* ({{prices-4-prod}})
+# Luego precios por *producto + tipo de lista + oficina/VKORG* ({{prices-5-prod}}, {{prices-6-prod}})
+# Finalmente, listas generales (equivalentes a “tabla 8”), sólo si no existe nada más específico.
+
+Sin embargo, en este caso, existiendo un precio/descuento a nivel *cliente + producto* en las tablas {{prices-1/2/3-prod}}, PIA está mostrando el precio de una tabla general (tipo “tabla 8”), saltándose la jerarquía de resolución: *tabla 1 → 5 → 8 → 6*.
+
+PRD
+
+
+!Captura de pantalla 2026-02-18 a la(s) 4.34.24 p.m..png|width=440,alt=""Captura de pantalla 2026-02-18 a la(s) 4.34.24 p.m..png""!
+
+TESTING 
+
+
+!Captura de pantalla 2026-02-18 a la(s) 4.52.52 p.m..png|width=440,alt=""Captura de pantalla 2026-02-18 a la(s) 4.52.52 p.m..png""!
+
+
+
+QA
+
+!Captura de pantalla 2026-02-18 a la(s) 4.32.42 p.m..png|width=440,alt=""Captura de pantalla 2026-02-18 a la(s) 4.32.42 p.m..png""!
+
+
+
+
+NOTAS:  Corregir en PIA la jerarquía de precios, actualmente no se está respetando cuando el cliente tiene un descuento en la tabla 1, le muestra directamente el precio de la tabla 8 no respetando la jerarquía de precios que debe ser por tabla1-5, 8, 6.
+El SKU de producto es el 104523150
+Cliente FS31911",18/Feb/26 4:23 PM,"PIA no respeta la jerarquía de precios definida, mostrando un precio de una tabla general (tabla 8) para el cliente FS31911 y SKU 104523150, en lugar de priorizar el precio específico a nivel cliente/producto (tabla 1). Esto incumple el orden de resolución esperado."
+Error ,PIAORDERS-3465,40059,Duplicidad de direcciones en “Mi Perfil” – Sección Información Empresa,Medium,Aprobado QA,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 63,,,,,,"Se detecta que en la funcionalidad *Mi Perfil*, específicamente en la sección *Información Empresa*, las direcciones asociadas a los clientes se visualizan duplicadas.
+
+Por ejemplo, si un cliente tiene 2 direcciones registradas, cada una de ellas aparece repetida, mostrándose 4 registros en total (cada dirección figura dos veces).
+
+h3. *Resultado esperado:*
+
+Que cada dirección registrada para el cliente se visualice una sola vez, sin duplicidad.
+
+h3. *Resultado actual:*
+
+Las direcciones se muestran duplicadas en la interfaz, generando confusión en la información del cliente.
+
+h3. *Impacto:*
+
+Puede generar desconfianza en la información mostrada y posibles errores en la selección de direcciones para despacho u otros procesos asociados
+
+
+
+*No pude replicar,* [~accountid:712020:0e49ea5b-4b50-4c9b-89e1-6c7fc175e288]  favor tu ayuda.",18/Feb/26 10:06 AM,"En la sección ""Información Empresa"" de ""Mi Perfil"", las direcciones de los clientes se muestran duplicadas (cada dirección registrada aparece dos veces). Esto genera confusión y puede causar errores en la selección de direcciones para procesos de despacho."
+Error ,PIAORDERS-3463,40057,Ocultar descuentos con 0% en “Descuentos Activos”,High,Aprobado QA,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 63,,,,v1.11.0-rc1 Optimización flujo de compra y visualización de productos y descuentos,,"Como *cliente de PIA*,
+quiero que en la sección *“Descuentos Activos”* solo se visualicen descuentos con porcentaje mayor a 0%,
+para que la información mostrada sea clara y relevante, evitando confusión con descuentos que no tienen beneficio vigente.
+
+h3. *Descripción / Contexto*
+
+Se detectó que en la funcionalidad *Resumen de mi cuenta*, específicamente en la sección *“Descuentos Activos”*, se están visualizando descuentos con porcentaje igual a 0%.
+
+Se requiere que todo descuento cuyo porcentaje sea *0% no se muestre en PIA*.
+
+Esta modificación *no debe afectar la visualización ni el funcionamiento de los demás descuentos activos* asociados a cada cliente.
+
+h3. *Criterios de Aceptación*
+
+# Dado un cliente con descuentos activos,
+cuando uno o más descuentos tengan porcentaje 0%,
+entonces estos no deben visualizarse en la sección “Descuentos Activos”.
+# Dado un cliente con descuentos activos mayores a 0%,
+estos deben seguir visualizándose con normalidad.
+
+*Mobile, cliente FS35956 | 76993868-0 | Wevo S.A*
+
+!image-20260218-201536.png|width=629,alt=""image-20260218-201536.png""!
+
+!image-20260218-201338.png|width=631,alt=""image-20260218-201338.png""!
+
+*En Desktop, cliente FS35956 | 76993868-0 | Wevo S.A*
+
+Descuentos activos, en 0% el cual no debe mostrar.
+
+!image-20260218-202334.png|width=890,alt=""image-20260218-202334.png""!
+
+!image-20260218-202649.png|width=890,alt=""image-20260218-202649.png""!
+
+!image-20260218-202109.png|width=890,alt=""image-20260218-202109.png""!",18/Feb/26 10:05 AM,"En la sección ""Descuentos Activos"" del ""Resumen de mi cuenta"", se están mostrando descuentos con un porcentaje del 0%. Se requiere que estos descuentos no se visualicen, mostrando solo aquellos con porcentaje mayor a 0% para evitar confusión y ofrecer información clara al cliente."
+Error ,PIAORDERS-3462,40056,Problema al agregar al carro desde la pdp,High,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,,,,,v1.10.0-rc1  Optimización de alta de direcciones y flujo de agregado al carrito,,"Se detecta un comportamiento intermitente al intentar agregar un producto al carrito desde la ficha de producto en PIA.
+
+Al ingresar a la ficha de un producto y seleccionar la opción para agregarlo, en algunas ocasiones el sistema no realiza la acción y el producto no se incorpora al carrito.
+
+Este comportamiento no ocurre de forma constante, lo que dificulta su reproducción.
+
+*Resultado esperado:*
+Que el producto se agregue correctamente al carrito cada vez que se seleccione la opción correspondiente.
+
+*Resultado actual:*
+De manera intermitente, el producto no se agrega al carrito, sin mostrar mensaje de error visible.
+
+!20260219-0117-00.0027579.mp4|width=921,alt=""20260219-0117-00.0027579.mp4""!
+
+!image-20260219-012131.png|width=921,alt=""image-20260219-012131.png""!
+
+!image-20260219-012142.png|width=921,alt=""image-20260219-012142.png""!",18/Feb/26 10:05 AM,"Se detecta un comportamiento intermitente al intentar agregar un producto al carrito desde la ficha de producto (PDP) en PIA. El sistema no realiza la acción y el producto no se incorpora al carrito, sin mostrar un mensaje de error visible."
+Error ,PIAORDERS-3460,40021,Validar el servicio de creación de clientes SAP ,Highest,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,PR_150 Timeout SAP ,,"Se detecta, que al querer crear una cuenta PIAMARKET [paulina.palma.n@usach.cl|mailto:paulina.palma.n@usach.cl] esta jamás se creó, se valido el servicio enrolamiento y log detectando que el problema fue un time out de SAP, por eso el cliente no llegó a Cognito, pero si creo al cliente en SAP.
+
+Aquí la fecha del intento de crear el usuario lunes 16/02:
+
+!image-20260217-211844.png|width=667,alt=""image-20260217-211844.png""!
+
+Time out
+
+!image-20260217-211811.png|width=667,alt=""image-20260217-211811.png""!
+
+*Actualmente PIA está a 5 segundos y se debe aumentar el time out del servicio a 8 segundos.*",17/Feb/26 6:21 PM,"La creación de nuevas cuentas de cliente en Cognito falla debido a un timeout con SAP, resultando en que el cliente se crea en SAP pero no se registra en la plataforma. Se sugiere aumentar el tiempo de espera del servicio para resolver esto. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3459,40020,Entregar mensajes de respuesta a clientes ante error de creación PIAMARKET,Medium,Validación QA,alexander.burgos,712020:bd400d57-6b33-41e6-9abd-1de5cb9fbf58,Sprint 62,Sprint 61,Sprint 63,,,,,"Se debe validar que mensaje se entrega al cliente cuando el servicio falla mediante la creación una cuenta PIAMARKET, que interpreta el Front cuando el Backend responda con error 500.
+
+!image-20260217-210947.png|width=890,alt=""image-20260217-210947.png""!
+
+!image-20260217-212325.png|width=890,alt=""image-20260217-212325.png""!
+
+* Solo aplica Front, es solo mostrar el mensaje diferente al cliente cuando falle el servicio.",17/Feb/26 5:59 PM,"El Front-end debe mostrar un mensaje amigable al cliente cuando el servicio de creación de cuenta PIAMARKET falla, específicamente ante una respuesta 500 del Backend. Se necesita validar y definir el mensaje adecuado para que el usuario reciba una notificación clara."
+Error ,PIAORDERS-3458,39981,Problema al crear y añadir productos a la lista de compras,High,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 61,,,,v1.11.0-rc1 Optimización flujo de compra y visualización de productos y descuentos,,"Se detecta en PRODUCCIÓN, los siguientes problemas con la lista de compras:
+
+1.-Más de 10 listas de compra, se pierde la paginación. (considerar que este punto lo está trabajando [~accountid:5ede5cc7283ae50ab5779842])
+
+!image-20260213-185129.png|width=890,alt=""image-20260213-185129.png""!
+
+!image-20260213-185230.png|width=890,alt=""image-20260213-185230.png""!
+
+2.-Al +Crear lista de compra a partir de este carro+ este no suma los productos al carrito.
+
+!image-20260213-190418.png|width=890,alt=""image-20260213-190418.png""!
+
+
+
+3.-Al añadir productos al carrito, y querer agregar a la lista de compra ya vienen algunas opciones marcadas, lo cual el cliente debe definir la lista de compras.
+
+!image-20260213-190929.png|width=890,alt=""image-20260213-190929.png""!
+
+4.-Al añadir productos e ir sumando cantidad a la lista de compra no refleja los cambios.
+
+!image-20260213-191329.png|width=890,alt=""image-20260213-191329.png""!
+
+!image-20260213-191441.png|width=890,alt=""image-20260213-191441.png""!
+
+!image-20260213-191532.png|width=890,alt=""image-20260213-191532.png""!
+
+ID cliente utilizando en PRD D80054 Jocelyn López.",13/Feb/26 3:45 PM,"Múltiples fallos en la gestión de listas de compra en producción, incluyendo problemas de paginación con más de 10 listas, la transferencia incorrecta de productos al crear listas desde el carrito, opciones preseleccionadas al añadir productos y la falta de actualización de cantidades."
+Error ,PIAORDERS-3457,39980,No permitir que se llame al servicio más de una vez por intento de crear una nueva dirección,High,Done,Alexander Burgos,712020:d4cdabb9-0129-40f6-bf19-3ccd6f9ac8c1,Sprint 62,Sprint 61,,,,v1.10.0-rc1  Optimización de alta de direcciones y flujo de agregado al carrito,,"Se identifica, que se creó las misma dirección en dos oportunidades para un cliente B2C, que se espera, que el Front no tome más de un clic al crear la dirección, solo se gatille una vez, mismo método utilizado en el servicio create order. En este caso, la creación se genero por problemas de conectividad.
+
+!image-20260213-182520.png|width=667,alt=""image-20260213-182520.png""!",13/Feb/26 3:30 PM,"Se duplicó la dirección de un cliente B2C debido a que el front-end permitió múltiples llamadas al servicio de creación de dirección por un solo intento, probablemente por problemas de conectividad. Se espera que el front-end solo gatille el servicio una vez, similar al comportamiento de `create order`."
+Error ,PIAORDERS-3456,39867,Hotfix rollback categorías,Medium,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,1.0.51-hr1 HotFix Eliminar Mejora en categorías dos columnas,,"Se requiere revertir los cambios aplicados al layout del listado de categorías en el menú de navegación (derivados del requerimiento {{PIAORDERS-3348}}), dejando la funcionalidad *exactamente igual a como estaba antes*, debido a un problema de usabilidad con el submenú.
+
+h3. *Descripción del problema*
+
+Actualmente, las categorías del menú se muestran en *dos columnas*.
+Cuando el usuario pasa el mouse por una categoría de la *primera columna* y luego intenta mover el cursor hacia una opción de la *segunda columna*, el *submenú cambia* antes de que pueda llegar a la opción deseada, impidiendo seleccionar correctamente la subcategoría.
+
+Este comportamiento hace que la navegación por el catálogo sea poco usable y provoque errores al intentar acceder a ciertas categorías.
+
+----
+
+h3. *Acción requerida (rollback)*
+
+* Revertir los cambios de layout/comportamiento del *listado de categorías* implementados en {{PIAORDERS-3348}}.
+* Dejar el menú de categorías (columnas, hover, comportamiento de submenús) *igual al estado anterior* al cambio.
+* Mantener, en lo posible, el resto de ajustes de {{PIAORDERS-3348}} que no estén relacionados con el listado de categorías (por ejemplo, sección ""Datos de cliente"").
+
+----
+
+h3. *Criterios de aceptación*
+
+* Al desplegar el menú de categorías:
+** El usuario puede mover el mouse desde una opción de la *primera columna* hacia la *segunda columna* sin que el submenú cambie o desaparezca inesperadamente.
+** El comportamiento y la disposición del menú de categorías es consistente con la versión anterior al cambio de {{PIAORDERS-3348}}.",12/Feb/26 3:25 PM,"El menú de categorías en dos columnas tiene un problema de usabilidad: al pasar el cursor de una categoría de la primera columna a la segunda, el submenú cambia prematuramente, impidiendo la selección correcta. Se requiere revertir el layout y comportamiento del menú al estado anterior para solucionar la navegación."
+Error ,PIAORDERS-3455,39834,No se puede crear una Lista de Compras desde el Carro de Compras,High,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 61,,,,,,"*Ambiente:* QA
+
+*Pasos:*
+
+# Ingresar a PIA con un usuario autenticado.
+# Agregar uno o más productos al Carro de Compras.
+# Abrir el Carro de Compras.
+# Intentar crear una Lista de Compras desde el carrito.
+
+*Resultado actual:*
+
+* No se crea la Lista de Compras.
+* El flujo queda incompleto.
+
+!2026-02-12_10-30-59.mp4|width=669,alt=""2026-02-12_10-30-59.mp4""!
+
+*Resultado esperado:*
+
+* El usuario deberia poder crear correctamente una Lista de Compras a partir de los productos del carrito.
+* La lista deberia guardarse exitosamente.
+* Deberia mostrarse un mensaje de confirmación.
+* Los productos del carrito deben reflejarse en la nueva Lista de Compras creada.",12/Feb/26 12:27 PM,"La funcionalidad de crear una Lista de Compras directamente desde el Carro de Compras no está operando correctamente. Al intentar generar una nueva lista, esta no se crea y el flujo de la operación queda incompleto, impidiendo al usuario guardar sus productos del carrito en una lista."
+Error ,PIAORDERS-3450,39601,Productos que no permiten finalizar la compra,High,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,,,"Se identifica que al momento de realizar el pago PIA indica ""No es posible procesar tu pedido"" esto sucede porque un SKU está disponible al momento de añadir al carro, pero NO al momento de procesar el pago, se identifica como producto fantasma, despublicación del stock",04/Feb/26 8:57 AM,"Un SKU aparece disponible al añadirlo al carrito, pero se vuelve ""fantasma"" o sin stock al intentar procesar el pago, impidiendo finalizar la compra. Esto sugiere una desincronización del estado del stock entre el carrito y la etapa de checkout. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3449,39568,Mobile: Problema al visualizar descuentos activos en Mi Cuenta,High,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,Sprint 61,,,,,,,,03/Feb/26 1:17 PM,"Mobile users are unable to view their active discounts when navigating to the ""Mi Cuenta"" section."
+Error ,PIAORDERS-3448,39535,Problema en la paginación de Notas de Crédito,High,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,v1.0.15-rc1 Mejoras PIA,,,03/Feb/26 11:52 AM,Problema con la funcionalidad de paginación al visualizar Notas de Crédito.
+Error ,PIAORDERS-3445,39435,Mensaje incorrecto de pago por depósito previo en checkout genera bloqueo de despacho de pedidos,High,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,Sprint 61,,,,,,,"Se detectó un error en *PIA* relacionado con el *mensaje informativo entregado a los clientes que seleccionan pago por depósito previo*, visible en la sección de *comprobante al final del checkout*.
+
+Este problema se presenta en *Desktop, Mobile y en el correo de confirmación*. El mensaje actual indica erróneamente que el *pago puede realizarse una vez recibido el pedido*, lo que induce a los clientes a *no pagar inmediatamente*.
+
+Se identificó que:
+
+* *Mobile* debe ajustarse al *diseño definido*.
+* *Desktop y correo* deben volver a la *versión original del mensaje*, ya que no debían ser modificados.
+
+Aparentemente, durante el paso a *PRD del checkout mobile*, se sobrescribieron las versiones correspondientes a Desktop y correo.
+
+*Pasos para reproducir:*
+
+# Ingresar a PIA con un usuario autenticado.
+# Realizar un pedido seleccionando *pago por depósito previo*.
+# Finalizar el checkout.
+# Revisar el mensaje mostrado en:
+#* Comprobante en *Desktop*.
+#* Comprobante en *Mobile*.
+#* *Correo de confirmación* del pedido.
+
+*Resultado actual:*
+
+* El mensaje indica que el pago puede realizarse al recibir el pedido.
+* Los clientes *no realizan el pago de forma inmediata*.
+* Los pedidos *no se liberan en SAP* al no contar con el depósito.
+* Los pedidos *no salen a despacho*, dejando al cliente sin su mercadería.
+* Existen inconsistencias del mensaje entre Desktop, Mobile y correo.
+
+*Resultado esperado:*
+
+* El mensaje debe indicar claramente que el *pago por depósito previo debe realizarse antes del despacho*.
+* *Mobile* debe alinearse al diseño aprobado.
+* *Desktop y correo* deben mantener la versión original del mensaje.
+* La información debe ser consistente y clara en todos los canales.
+
+*Criterios de Aceptación:*
+
+* El mensaje de depósito previo es correcto y consistente en *Desktop, Mobile y correo*.
+* No se induce al cliente a postergar el pago.
+* Los pedidos con depósito previo pueden ser pagados oportunamente y liberados para despacho.
+* No se generan bloqueos operativos por información errónea al cliente.
+
+*Impacto en Negocio:*
+
+* Pedidos quedan bloqueados sin liberación por falta de pago.
+* Atraso o cancelación de despachos.
+* Clientes quedan sin recibir su mercadería.
+* Aumento de reclamos y contactos a soporte.
+* Impacto directo en la experiencia del cliente y en la operación logística.
+
+*Diseño mobile* 
+
+[https://www.figma.com/design/mW5iWwQEIZejfFyEbt9ffX/Redise%C3%B1o-PIA-Mobile-2025?node-id=2400-26902&t=3hZp0AyG2BBKv9F9-0|https://www.figma.com/design/mW5iWwQEIZejfFyEbt9ffX/Redise%C3%B1o-PIA-Mobile-2025?node-id=2400-26902&t=3hZp0AyG2BBKv9F9-0|smart-link] 
+
+*Ticket previo desktop y correo*
+
+[https://2brains.atlassian.net/browse/PIAORDERS-2567?search_id=1e4a4608-f594-4764-af4f-428609089cec|https://2brains.atlassian.net/browse/PIAORDERS-2567?search_id=1e4a4608-f594-4764-af4f-428609089cec|smart-link] 
+
+dejo evidencia 
+
+!image-20260130-165156.png|width=857,alt=""image-20260130-165156.png""!
+
+!image-20260130-165236.png|width=726,alt=""image-20260130-165236.png""!
+
+!image-20260130-165316.png|width=921,alt=""image-20260130-165316.png""!",30/Jan/26 1:48 PM,"El mensaje de confirmación para pago por depósito previo en checkout (Desktop, Mobile y correo) indica erróneamente que el pago se realiza al recibir el pedido. Esto induce a los clientes a no pagar de inmediato, bloqueando la liberación de pedidos y su despacho por falta de pago y generando inconsistencias entre canales. DEPENDENCIA: SAP."
+Error ,PIAORDERS-3443,39368,Texto permanece visible en buscador al volver al Home en PIA,Medium,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,v1.0.15-rc1 Mejoras PIA,,"Se detectó un error en el *buscador de productos de PIA*.
+Al escribir un término en el buscador y luego volver al *Home*, el texto ingresado queda *visiblemente “pegado” en el campo de búsqueda*, aunque no se esté realizando una búsqueda activa.
+
+Este comportamiento genera *confusión en los usuarios*, ya que aparenta que el buscador sigue filtrando resultados. Cabe destacar que el problema es *solo visual*, ya que al navegar por categorías los productos se muestran correctamente sin aplicar filtros.
+
+ 
+
+h3. *Criterios de Aceptación*
+
+* Al volver al *Home*, el campo del buscador no debe mostrar texto ingresado previamente.
+* El buscador debe mostrarse *vacío y en estado inicial* al regresar al Home.
+* La navegación por categorías debe seguir funcionando de manera normal.
+* El comportamiento debe ser consistente en *Web y Mobile* (si aplica).
+
+ 
+
+h3. *Impacto en el Usuario / Negocio*
+
+* Genera confusión respecto al estado del buscador.
+* Afecta la claridad de la experiencia de navegación.
+* Puede provocar búsquedas innecesarias o abandono del sitio.",28/Jan/26 6:06 PM,"El texto ingresado en el buscador de PIA permanece visible en el campo al volver al Home, dando la impresión de que sigue activo. Esto genera confusión al usuario, aunque el problema es solo visual y no afecta el filtrado real."
+Error ,PIAORDERS-3442,39301,Error descripción larga,Medium,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 61,,,,,v1.0.15-rc1 Mejoras PIA,,"Se debe corregir descripcion larga que se implemento en mayo del año pasado sobre este ticket 
+
+[https://2brains.atlassian.net/browse/PIAORDERS-2506|https://2brains.atlassian.net/browse/PIAORDERS-2506|smart-link] ",28/Jan/26 10:31 AM,"Se necesita corregir la descripción larga implementada en mayo del año pasado, relacionada con el ticket PIAORDERS-2506."
+Error ,PIAORDERS-3435,39260,Inconsistencia en descuentos activos mostrados en “Resumen de mi cuenta”,High,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,Sprint 61,,,,,,,"*Descripción:*
+Se detectó una inconsistencia en la sección *“Resumen de mi cuenta”* de PIA, donde se muestran los descuentos activos de un cliente.
+Actualmente, el número de descuentos visualizados en esta sección es *menor al real*, ya que no refleja todos los descuentos activos que el cliente tiene asociados.
+
+Al buscar los productos directamente en PIA, estos *sí muestran correctamente sus descuentos*, lo que confirma que los descuentos existen y están activos, pero *no todos se ven reflejados en el Resumen de mi cuenta*.
+
+*Pasos para reproducir:*
+
+# Ingresar a PIA con un usuario autenticado.
+# Acceder a la sección *Resumen de mi cuenta*.
+# Revisar la cantidad de descuentos activos mostrados.
+# Buscar productos asociados a descuentos activos desde el catálogo o buscador.
+
+*Resultado actual:*
+
+* La sección *Resumen de mi cuenta* muestra solo una parte de los descuentos activos del cliente.
+* No existe consistencia entre los descuentos mostrados en esta sección y los descuentos aplicados a los productos.
+
+*Resultado esperado:*
+
+* La sección *Resumen de mi cuenta* debe mostrar *todos los descuentos activos* asociados al cliente.
+* La información debe ser consistente con los descuentos aplicados a los productos en PIA.
+
+*Criterios de Aceptación:*
+
+* El total de descuentos activos mostrados debe coincidir con los descuentos realmente vigentes del cliente.
+* Todos los productos con descuentos activos deben verse reflejados en esta sección.
+* La información debe actualizarse correctamente según los descuentos vigentes.
+* Comportamiento consistente en *Web y Mobile*.
+
+*Impacto en Negocio:*
+
+* Genera confusión y desconfianza en los clientes respecto a sus beneficios comerciales.
+* Afecta la experiencia de usuario y la percepción de transparencia.
+
+Dejo ejemplos:
+
+
+
+!image-20260128-020434.png|width=921,alt=""image-20260128-020434.png""!
+
+
+
+|COD. CLIENTE |UMV|SKU|%|FECHA INICIO|FECHA TERMINO |
+|FS12838|C24|101520200|-7|20.01.2026|31.01.2026|
+|FS12838|C10|104512990|-5|20.01.2026|31.01.2026|
+|FS12838|UN|104517000|-7|12.01.2026|31.01.2026|
+|FS12838|C48|104518710|-15|26.01.2026|14.02.2026|
+|FS12838|KG|104519090|-8|20.01.2026|31.01.2026|
+|FS12838|C48|104521710|-20|26.01.2026|28.02.2026|
+|FS12838|D12|104523150|-15|26.01.2026|14.02.2026|
+|FS12838|C72|104523150|-15|26.01.2026|14.02.2026|
+|FS12838|Z10|104529460|-15|26.01.2026|14.02.2026|
+|FS12838|C48|104529530|-15|26.01.2026|14.02.2026|
+|FS12838|C12|104530120|-5|20.01.2026|31.01.2026|
+|FS12838|C02|104532160|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532180|-20|26.01.2026|28.02.2026|
+|FS12838|C02|104532180|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532190|-20|26.01.2026|28.02.2026|
+|FS12838|C02|104532190|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532200|-20|26.01.2026|28.02.2026|
+|FS12838|C02|104532200|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532460|-20|26.01.2026|28.02.2026|
+|FS12838|C04|104532460|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532470|-20|26.01.2026|28.02.2026|
+|FS12838|C04|104532470|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532510|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532530|-20|26.01.2026|28.02.2026|
+|FS12838|C04|104532530|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104532540|-20|26.01.2026|28.02.2026|
+|FS12838|C04|104532540|-20|26.01.2026|28.02.2026|
+|FS12838|C24|104532720|-5|12.01.2026|31.01.2026|
+|FS12838|UN|104538780|-20|26.01.2026|28.02.2026|
+|FS12838|C02|104538780|-20|26.01.2026|28.02.2026|
+|FS12838|UN|104538790|-20|26.01.2026|28.02.2026|
+|FS12838|C02|104538790|-20|26.01.2026|28.02.2026|
+|FS12838|C45|104539870|-55|13.01.2026|28.02.2026|
+|FS12838|C48|104543920|-15|26.01.2026|14.02.2026|
+|FS12838|C06|104544760|-3|12.01.2026|31.01.2026|
+|FS12838|CJ|104546950|-15|26.01.2026|14.02.2026|
+|FS12838|UN|104547160|-10|19.01.2026|31.01.2026|
+|FS12838|C48|104547410|-15|26.01.2026|14.02.2026|
+|FS12838|CJ|104548170|-8|23.01.2026|28.02.2026|
+|FS12838|KG|104548170|-8|23.01.2026|28.02.2026|
+|FS12838|C48|105154020|-15|26.01.2026|14.02.2026|
+|FS12838|C80|105154040|-15|26.01.2026|14.02.2026|
+|FS12838|C30|105154610|-3|12.01.2026|31.01.2026|
+|FS12838|C12|150000005|-5|20.01.2026|31.01.2026|
+|FS12838|C10|201300001|-5|19.01.2026|31.01.2026|
+|FS12838|KG|201700307|-5|12.01.2026|31.01.2026|",27/Jan/26 10:56 PM,"La sección ""Resumen de mi cuenta"" en PIA no muestra todos los descuentos activos de un cliente, mostrando una cantidad menor a la real. Aunque los productos individualmente sí reflejan correctamente sus descuentos, existe una inconsistencia en la visualización agregada en el resumen de la cuenta."
+Error ,PIAORDERS-3434,39259,Error al agregar a lista de compras SKU sin stock,Medium,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 61,,,,"Mejoras Carrusel, Condiciones pago, Ocultar Siguiente, Error SKU, Lista desde Carro, Incosistencia  y nuevos banners",v1.0.XX-1-rc1 Compra SKU sin Stock ,"*Descripción:*
+Se detectó que actualmente en PIA no es posible agregar a la *Lista de Compras* productos que se encuentren *sin stock*.
+Dado que la Lista de Compras está diseñada para planificar *pedidos futuros*, este comportamiento limita su uso y genera una mala experiencia para el cliente.
+
+El sistema debería permitir agregar a la Lista de Compras productos *sin stock*, con *últimas unidades* y *disponibles*, sin restricciones por estado de inventario.
+
+*Pasos para reproducir:*
+
+# Ingresar a PIA con un usuario autenticado.
+# Buscar un producto que se encuentre *sin stock*.
+# Intentar agregar el producto a la *Lista de Compras*.
+
+*Resultado actual:*
+
+* El sistema no permite agregar productos sin stock a la Lista de Compras.
+
+*Resultado esperado:*
+
+* El sistema debe permitir agregar a la Lista de Compras productos:
+** sin stock,
+** con últimas unidades,
+** disponibles.
+
+*Criterios de Aceptación:*
+
+* La Lista de Compras debe aceptar productos sin restricciones por estado de stock.
+* El estado de stock del producto no debe impedir su agregado a la Lista de Compras.
+* El comportamiento debe ser consistente en *Web y Mobile*.
+
+*Impacto en Negocio:*
+
+* Limita la planificación de compras futuras por parte de los clientes.
+* Genera frustración y mala experiencia de usuario.
+* Reduce el uso de la Lista de Compras, una herramienta clave para la recurrencia de compra.",27/Jan/26 10:43 PM,"PIA impide agregar productos sin stock o con últimas unidades a la Lista de Compras, lo que limita su funcionalidad de planificación de compras futuras y genera una mala experiencia. Se espera que permita añadir productos sin importar su estado de inventario, de forma consistente en Web y Mobile. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3430,39158,Corrección de marcas para todo el listado de categorías y/o familias.,High,Done,julio.silvacastro22,712020:0e49ea5b-4b50-4c9b-89e1-6c7fc175e288,,,,,,,,"Se detecta que las marcas para todo el listado de categorías y/o familias esta inconsistente, además revisar por qué no se muestran productos en las categorías indicadas:
+
+* Carnes > vacuno nacional, la lista de marcas mostrada no corresponde a los productos de esa familia (Poppies son donuts por ejemplo). En carnes, el problema está en las familias vacuno nacional y certified angus beef.
+
+!image-20260122-214617.png|width=330,alt=""image-20260122-214617.png""!
+
+* Quesos > queso crema mismo problema (filtro de marcas que no corresponden)
+* Platos preparados > platos preparados mismo problema (falta una marca, minuto verde)
+* Abarrotes > Miel y Mermeladas mismo problema
+* Repostería mismo problema (al ingresar a la categoría completa). Mismo problema en todas las familias de repostería.
+* Bebidas > Funcionales mismo problema
+* Empaques > Desechables no muestra productos y hay varios, nuevo problema
+* Higiene y limpieza no muestra productos.
+* Utensilios y suministros nada, no muestra productos.
+* Máquinas y repuestos nada, no muestra productos.
+* Uniformes gastronómicos nada, no muestra productos.
+
+*_CRITERIO DE ACEPTACION_* [*DoD*|https://www.google.com/search?q=DoD&rlz=1C1CHBF_esCL1109CL1109&oq=dod+agile&gs_lcrp=EgZjaHJvbWUyCQgAEEUYORiABDIICAEQABgWGB4yCAgCEAAYFhgeMggIAxAAGBYYHjIICAQQABgWGB4yCAgFEAAYFhgeMggIBhAAGBYYHjIICAcQABgWGB4yCAgIEAAYFhgeMgoICRAAGAoYFhge0gEINTY0N2owajeoAgCwAgA&sourceid=chrome&ie=UTF-8&ved=2ahUKEwjt4_zwkKCSAxWpP7kGHb6UKToQgK4QegQIARAB]
+
+**Se deben revisar todas las categorías y familias, incluyendo la relación, ya que deben estar consistentes.*",22/Jan/26 6:43 PM,"Las listas de marcas en diversas categorías y familias son inconsistentes, mostrando opciones que no corresponden a los productos. Adicionalmente, múltiples categorías no exhiben productos, lo que indica un problema de relación y visualización."
+Error ,PIAORDERS-3429,39053,Error en paginación al intentar recuperar las siguientes páginas,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 60,,,,,,,"Se detectó un comportamiento errático en la paginación del buscador. Al ingresar un SKU o nombre de producto, el sistema muestra correctamente los resultados de la búsqueda; sin embargo, al intentar navegar a la página siguiente, se despliega el portafolio completo en lugar de mantener los resultados filtrados por la búsqueda realizada.
+
+Pasa en Mobile y Desktop 
+
+dejo evidencia 
+
+!20260120-1838-20.0224631.mp4|width=1000,alt=""20260120-1838-20.0224631.mp4""!",20/Jan/26 3:33 PM,"La paginación del buscador presenta un comportamiento errático: al intentar navegar a la siguiente página después de una búsqueda (SKU/nombre), el sistema pierde el filtro y muestra el portafolio completo. Afecta a Mobile y Desktop."
+Error ,PIAORDERS-3428,38987,Error en nuestras marcas mobile,Medium,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 61,,,,,,,"Se detecta un error en la sección *“Nuestras Marcas”* en la versión *mobile* de la plataforma.
+
+*Comportamiento actual*
+
+* Al seleccionar cualquiera de las marcas desde la sección *Nuestras Marcas* en *mobile*, el sistema redirige al *portafolio completo de productos*, en lugar de mostrar los productos correspondientes a la *marca seleccionada*.
+* En *desktop*, la navegación funciona correctamente y redirige a la marca seleccionada.
+
+*Comportamiento esperado*
+
+* Al seleccionar una marca desde la sección *Nuestras Marcas*, el sistema debe redirigir al *listado de productos filtrado por la marca seleccionada*, tanto en *mobile* como en *desktop*.
+
+*Observaciones*
+
+* El issue ocurre exclusivamente en *mobile*.",20/Jan/26 11:26 AM,"En la sección ""Nuestras Marcas"" en la versión móvil, al seleccionar una marca, el sistema redirige al portafolio completo de productos en lugar de mostrar únicamente los productos de la marca seleccionada. En desktop, la navegación funciona correctamente."
+Error ,PIAORDERS-3427,38986,Error en categoría uniformes gastronómicos Mobile,High,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 60,,,,,,,"Se detecta un error en la categoría *“Uniformes Gastronómicos”* en la versión *mobile* de la plataforma.
+
+*Comportamiento actual*
+
+* Al seleccionar la categoría *Uniformes Gastronómicos* en *mobile*, no se despliega ningún producto.
+* En *desktop*, la categoría se visualiza correctamente y muestra productos.
+
+*Comportamiento esperado*
+
+* La categoría *Uniformes Gastronómicos* debe mostrar su listado de productos de forma consistente tanto en *mobile* como en *desktop*.
+
+*Observaciones*
+
+* El issue ocurre exclusivamente en *mobile*.
+* No se presentan errores visibles en desktop.",20/Jan/26 11:21 AM,"La categoría ""Uniformes Gastronómicos"" no despliega productos al ser seleccionada en la versión mobile de la plataforma. Este comportamiento es incorrecto, ya que en desktop la categoría funciona y muestra su listado de productos."
+Error ,PIAORDERS-3426,38985,Error al crear LC desde Historial con Variable,Medium,Validación QA,matias.gonzalez,712020:0fa42c6c-2601-4e7a-af5a-49ca4383eaa9,Sprint 62,Sprint 61,Sprint 63,,,,,"Se detecta un error al intentar crear una *lista de compras* a partir del *historial de pedidos* cuando el pedido contiene *productos de peso variable*.
+
+*Comportamiento actual*
+
+* Al crear una lista de compras desde un pedido histórico que incluye productos de peso variable, dichos productos *no se agregan* a la lista generada.
+
+*Comportamiento esperado*
+
+* Todos los productos del pedido, incluyendo los *productos de peso variable*, deben agregarse correctamente a la lista de compras al momento de su creación.
+
+*Observaciones*
+
+* El problema ocurre únicamente con productos de peso variable.
+* Los productos de peso fijo se agregan correctamente.",20/Jan/26 11:18 AM,"Al crear una lista de compras desde el historial de pedidos, los productos de peso variable no se agregan a la lista generada. Se espera que todos los productos del pedido, incluyendo los de peso variable, se incluyan correctamente."
+Error ,PIAORDERS-3425,38952,Estado de stock inconsistente Mobile,High,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 60,,,,,,,"Se detecta una inconsistencia en el *estado de stock* del SKU *104548860* en la versión *mobile* de la plataforma.
+
+*Comportamiento actual*
+
+* El SKU *[104548860* *]* se encuentra *sin stock*.
+* Al acceder al producto navegando desde la *categoría Carnes* en *mobile*, el SKU se muestra incorrectamente con estado *“Disponible”*.
+* Al buscar el mismo SKU mediante el *buscador*, el estado se visualiza correctamente como *“Sin stock”*.
+
+*Comportamiento esperado*
+
+* El estado del SKU *104548860* debe mostrarse consistentemente como *“Sin stock”* en todos los puntos de entrada, incluyendo navegación por categorías y buscador, tanto en mobile como en desktop.
+
+*Alcance / Observaciones*
+
+* El issue se presenta *solo en mobile*.
+* El error ocurre únicamente cuando el producto es accedido desde la *categoría*, no desde el buscador.
+
+!20260120-1314-50.5951989.mp4|width=992,alt=""20260120-1314-50.5951989.mp4""!",20/Jan/26 10:09 AM,"El estado de stock del SKU 104548860 se muestra inconsistente en la versión mobile: aparece ""Disponible"" al navegar por categoría, pero ""Sin stock"" (correctamente) al buscarlo. Se espera que el estado sea ""Sin stock"" en todos los puntos de acceso mobile. DEPENDENCIA: SAP."
+Error ,PIAORDERS-3424,38919,El carrito mantiene productos en el front después de repetir un pedido o crear un nuevo carro,Highest,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 61,,,,,,,"*Descripción:*
+Cuando se realiza un pedido y luego, desde el *Historial de pedidos*, selecciona la opción *Repetir pedido*, al finalizar correctamente el proceso de checkout, los productos continúan mostrándose en el *carro de compras*.
+
+Este comportamiento también ocurre cuando el usuario crea un *nuevo carro de compras desde la Lista de compras*.
+Desde el *backend*, el carrito se encuentra vacío correctamente, pero el *estado del carrito en el front no se limpia*.
+
+Esto provoca confusión en el usuario, ya que visualmente el carrito sigue conteniendo productos que ya fueron procesados o que no deberían existir en el nuevo carro.
+
+*Resultado esperado:*
+- Al finalizar exitosamente el checkout o al crear un nuevo carro de compras, el carrito debe limpiarse correctamente tanto en el backend como en el front.
+- El usuario debe visualizar el carrito vacío y sincronizado con el estado real del backend, evitando inconsistencias y posibles errores en compras posteriores.
+
+*Evidencia:*
+
+!2026-01-19_11-47-24 (455c1c69-247c-4954-a2c6-861acb0f7d6d).mp4|width=1306,alt=""2026-01-19_11-47-24.mp4""!",19/Jan/26 1:18 PM,"El carrito de compras en el frontend no se vacía después de repetir un pedido o crear uno nuevo desde una lista. Aunque el backend registra el carrito vacío, el usuario sigue viendo productos en el front, causando confusión por la desincronización."
+Error ,PIAORDERS-3421,38819, Un precio de oficina se carga como precio de lista.,Highest,Listo Desarrollo,Renzo Condori,712020:2a05538a-cce2-4b9f-8a35-253040ff1f9a,Sprint 62,Sprint 61,Sprint 63,,,Migración de Servicio Glue de Precios,,"Se detecta, que el cliente FS0133-1, que es un Holding PRFS0133 presenta un descuento en % mayor en PIA v/s Facturación recibida.
+
+SKU 104521430 PULPA PIERNA CERDO 1/16 IWP BRASIL 21 kg *Caja de 21 kg (*)*
+
+Según análisis, el precio de oficina se carga como precio de lista.
+
+*\\Certificación debe ser muy exhaustiva, considerar regresión*//",15/Jan/26 12:23 PM,"El precio de oficina para el cliente FS0133-1 (PRFS0133) se carga como precio de lista, generando un descuento porcentual mayor en PIA versus la facturación recibida para el SKU 104521430. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3419,38753,Formato Monto Neto,Medium,Done,jocelyn lopez,712020:f3361c22-022e-43d6-a1e5-1b26f05af596,Sprint 62,Sprint 61,,,,v1.11.0-rc1 Optimización flujo de compra y visualización de productos y descuentos,,"Se debe formatear el valor del total neto en el detalle del producto
+
+!Captura de pantalla 2026-01-13 a la(s) 18.12.11.png|width=525,alt=""Captura de pantalla 2026-01-13 a la(s) 18.12.11.png""!",13/Jan/26 6:12 PM,"El valor del monto neto en el detalle del producto no se está formateando correctamente, mostrando un formato incorrecto."
+Error ,PIAORDERS-3411,38416,Error en repetir pedido C/Variable,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 59,,,,,,,"Se debe revisar la funcionalidad *“Repetir pedido” para pedido creador en PIA* con productos variables, ya que actualmente no está funcionando correctamente. Al repetir un pedido, el sistema agrega al carro la cantidad en kilos en lugar de la cantidad correspondiente en cajas o piezas.
+
+Por ejemplo, si se repite un pedido de *1 caja de lomo de 21 kilos*, el sistema agrega *21 cajas* al carro. De igual forma, si se repite un pedido de *1 pieza de 1,8 kilos*, se agregan *1,8 cajas* al carro.
+
+dejo evidencia.
+
+carro pedido 22631071 // 125142
+
+!image-20251223-114905.png|width=845,alt=""image-20251223-114905.png""!
+
+!image-20251223-115037.png|width=845,alt=""image-20251223-115037.png""!
+
+Pedido 22619464 // 124045
+
+!image-20251223-115130.png|width=845,alt=""image-20251223-115130.png""!
+
+!image-20251223-115155.png|width=582,alt=""image-20251223-115155.png""!",23/Dec/25 8:41 AM,"La funcionalidad ""Repetir pedido"" en PIA para productos variables agrega cantidades incorrectamente al carro. En lugar de la cantidad original en unidades (cajas/piezas), el sistema usa el peso en kilogramos, lo que resulta en un número erróneo de unidades en el carro."
+Error ,PIAORDERS-3405,38199,PIAMARKET: No se visualizan productos y Popup de dirección,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecta que no se ven productos, no despliega PopUp de dirección y no se visualiza el cupo disponible, se indica evidencia: 
+
+!image-20251215-153347.png|width=195,alt=""image-20251215-153347.png""!
+
+!image-20251215-153440.png|width=719,alt=""image-20251215-153440.png""!
+
+!image-20251215-153457.png|width=723,alt=""image-20251215-153457.png""!
+
+Cliente: [macarenawilliamson@gmail.com|mailto:macarenawilliamson@gmail.com]",15/Dec/25 12:32 PM,"En PIAMARKET, los productos no se visualizan, el PopUp de dirección no se despliega y el cupo disponible no es visible para el usuario."
+Error ,PIAORDERS-3402,38164,PIA Mobile: Stock de productos aparece cómo no disponible.,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"PIA móvil: después de ingresar la primera vez, todos los stock de los productos en el homepage aparecen cómo no disponible.
+
+Antecedente, Bug detectado el día sábado 13/12.",15/Dec/25 9:25 AM,"En la aplicación PIA Mobile, después del primer inicio de sesión, el stock de todos los productos en la página de inicio se muestra incorrectamente como no disponible. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3399,38061,Error en fotos mobile,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 61,,,,,,,"Se detectó un error en las imágenes de todos los productos en la versión móvil en el detalle de productos: aparecen cortadas.
+
+dejo evidencia
+
+!WhatsApp Video 2025-12-11 at 15.13.15.mp4|width=384,alt=""WhatsApp Video 2025-12-11 at 15.13.15.mp4""!",11/Dec/25 3:07 PM,Las imágenes de todos los productos se muestran cortadas en la versión móvil de la página de detalle del producto. Este problema afecta a todos los productos. DEPENDENCIA: Imgix
+Error ,PIAORDERS-3398,38060,Al navegar dentro del ambiente QA - nos redirige a PIA testing,Medium,To Do,Nicolas Jara,712020:af0d4c72-82d4-40d9-844b-85d9f5b2120e,Sprint 61,Sprint Temporal,,,,,,"se adjunta evidencia 
+
+
+
+[^5d840036-cb87-4d9c-817d-c53be3bee1d5.webm]",11/Dec/25 2:04 PM,"Al navegar en el ambiente de QA, el usuario es redirigido de forma inesperada a ""PIA testing"". Esto sugiere un problema de configuración o redirección de ambientes."
+Error ,PIAORDERS-3389,38016,Error al editar datos B2B,Medium,Validación QA,alexander.burgos,712020:bd400d57-6b33-41e6-9abd-1de5cb9fbf58,Sprint 62,Sprint 61,Sprint 63,,,,,"Se a detectado un error al intentar editar datos de clientes B2B, al intentar editar cualquier dato estos no quedan guardados, pasa en Desktop y Mobile 
+
+dejo evidencia 
+
+!20251211-0142-01.0365134.mp4|width=845,alt=""20251211-0142-01.0365134.mp4""!",11/Dec/25 12:13 AM,"Al editar datos de clientes B2B, los cambios no se guardan en ninguna plataforma (Desktop y Mobile)."
+Error ,PIAORDERS-3388,38015,Error en imagen en detalle de producto,Medium,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 61,,,,,,,"Se detecta un error en la imagen del producto dentro de la sección de detalle. Al agregar al carrito cualquier UMV desde el contador o al eliminarla, la imagen del producto se queda en blanco (se recarga). Este comportamiento ocurre únicamente cuando se agrega o elimina la UMV mientras la cantidad es igual a 1.
+
+dejo evidencia 
+
+!20251211-0112-57.3927783.mp4|width=845,alt=""20251211-0112-57.3927783.mp4""!",11/Dec/25 12:09 AM,"La imagen del producto en el detalle se queda en blanco y se recarga al agregar o eliminar una UMV del carrito, únicamente cuando la cantidad es igual a 1. DEPENDENCIA: Imgix"
+Error ,PIAORDERS-3387,37982,"Google Analytics, Nuevo marcaje de FUNNEL Analitycs",High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 59,,,,,,,"Se detecta una inconsistencia en métricas de GA4  pia_purhcase_completed GA4 Funnel ya que está muy bajo en comparación con las compras finalizadas.
+
+!image-20251121-142805.png|width=666,alt=""image-20251121-142805.png""!",10/Dec/25 3:14 PM,Se detecta una inconsistencia en las métricas del funnel `pia_purchase_completed` de GA4. El conteo registrado para esta métrica está significativamente bajo en comparación con el número real de compras finalizadas.
+Error ,PIAORDERS-3382,37804,Error al iniciar sesión en PIAMARKET,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecto, que al iniciar sesión en Mobile desde PIAMARKET teniendo otra sesión abierta desde otro navegador, una de las sesiones queda con un loop infinito, esto no permite al cliente B2C hacer ninguna gestión en PIA.",04/Dec/25 6:26 PM,"Al iniciar sesión en PIAMARKET desde un dispositivo móvil mientras otra sesión está activa en otro navegador, una de las sesiones entra en un loop infinito, impidiendo al cliente B2C realizar cualquier acción."
+Error ,PIAORDERS-3381,37803,El saldo a favor en Mobile presenta inconsistencia visual,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 59,,,,,,,"Se detecta que el saldo a favor en Mobile se muestra en negativo, se indica evidencia:
+
+Mobile:
+
+!image-20251204-203351.png|width=529,alt=""image-20251204-203351.png""!
+
+Desktop:
+
+!image-20251204-203812.png|width=666,alt=""image-20251204-203812.png""!
+
+Cliente: D27796-1",04/Dec/25 5:43 PM,"El saldo a favor se muestra erróneamente en negativo en la versión móvil para el cliente D27796-1, a diferencia de la visualización correcta en desktop. Esto representa una inconsistencia visual en la interfaz de usuario."
+Error ,PIAORDERS-3380,37770,Mobile error en filtro de categorías,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecto que en el filtro de categorias al despplegarse las familias, No se ven todas estas (Abarrotes)
+
+
+
+Se deben revisar todos los filtros de PIA para verificar que se muestre toda la informacion.
+
+!20251204-0137-01.6222936.mp4|width=845,alt=""20251204-0137-01.6222936.mp4""!",03/Dec/25 9:55 PM,"En el filtro de categorías móvil, al desplegar las familias, no se muestran todas las opciones disponibles (ej. ""Abarrotes""). Se requiere verificar la correcta visualización de la información en todos los filtros PIA."
+Error ,PIAORDERS-3377,37726,"Mobile, error en clientes bloqueados de cabecera",High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detecto un error en mobile cuando los clientes se encuentran bloqueado de cabecera, el comportamiento deseado y que esta en desktop es que si un cliete se encuentra bloqueado de cabecera le aparesca un mensaje destacado en rojo al cliente indicando esto y cualquier accion de compra cliente no la pueda realizar.
+
+dejo evidencia 
+
+Desktop
+
+!20251203-1430-14.8061203.mp4|width=845,alt=""20251203-1430-14.8061203.mp4""!
+
+
+
+{color:#ff5630}*Mobile* {color}
+
+!WhatsApp Video 2025-12-03 at 11.32.43.mp4|width=384,alt=""WhatsApp Video 2025-12-03 at 11.32.43.mp4""!",03/Dec/25 11:19 AM,"En el módulo móvil, los clientes bloqueados de cabecera no muestran el mensaje de advertencia en rojo ni se les impide realizar acciones de compra, lo que difiere del comportamiento esperado y presente en la versión de escritorio."
+Error ,PIAORDERS-3376,37693,Error en mansaje sin fechas disponibles,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecto error en el mensaje que entregamos a cliente cuando no tenemos fechas desponibles, estamos dando el mensaje de error de pago cuando deberiamos dar el mensaje de No fechas disponibles, este mensaje en lagun momento se ropio ya que se daba 
+
+!image-20251202-213303.png|width=845,alt=""image-20251202-213303.png""!",02/Dec/25 6:31 PM,"El sistema muestra un mensaje de ""error de pago"" en lugar de ""No fechas disponibles"" cuando no hay fechas disponibles para el cliente. Esta funcionalidad se rompió, ya que el mensaje correcto se mostraba anteriormente."
+Error ,PIAORDERS-3375,37660,Error al añadir productos al carrito de compras,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecta error al momento de querer añadir la unidad de un producto al carro de compras…
+
+!image-20251202-151601.png|width=323,alt=""image-20251202-151601.png""!
+
+Se realizó replica del error con ID Cliente D27868-1 esto sucede añadiendo la unidad:
+
+SKU 104539180
+
+SKU 209100163
+
+!image-20251202-151826.png|width=666,alt=""image-20251202-151826.png""!
+
+!image-20251202-152151.png|width=660,alt=""image-20251202-152151.png""!
+
+En resumen, el stock debe venir como Integer, por esto no permite añadir al carro de compras.
+
+!image-20251202-153711.png|width=614,alt=""image-20251202-153711.png""!
+
+Clientes con problema de añadir productos al carro de compras: 
+
+FS14578-21
+
+BC142 |  Tiphaine Samson",02/Dec/25 12:29 PM,"Los usuarios no pueden añadir productos al carro de compras. Esto ocurre porque el valor del stock no es un Integer, impidiendo la correcta adición del producto al carrito. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3373,37594,Error de estados Mantenedor de usuarios,Highest,Done,Renzo Condori,631604c38473817d7d055763,Sprint 57,,,,,,,"Se deben revisar los estados de los usuario en el mantenedor de usuarios.
+
+
+
+mismo sintoma del tikcet 
+
+[https://2brains.atlassian.net/browse/PIAORDERS-2794?search_id=3db8f42c-28f2-4f77-952a-50a7471b7e22|https://2brains.atlassian.net/browse/PIAORDERS-2794?search_id=3db8f42c-28f2-4f77-952a-50a7471b7e22|smart-link] ",28/Nov/25 12:31 PM,"Los estados de los usuarios en el Mantenedor de Usuarios son incorrectos o inconsistentes, replicando el mismo síntoma reportado previamente en el ticket PIAORDERS-2794. Se requiere una revisión para asegurar la correcta visualización de los estados."
+Error ,PIAORDERS-3372,37559,Carrito no se actualiza al cambiar cliente o dirección,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detectó un comportamiento crítico en PIA relacionado con usuarios que poseen *múltiples direcciones y/o múltiples clientes asociados*.
+
+Al realizar cualquier acción dentro del sistema (cambiar dirección del mismo cliente o cambiar a otro cliente), el *carrito mantiene la información del cliente o dirección anterior*, incluyendo:
+
+* Productos
+* Precios
+* Cantidades
+* ID de dirección
+
+Es decir, el carrito *no se actualiza* al cambiar de cliente o dirección, generando inconsistencias graves en el ingreso de pedidos.
+
+h2. *📌 Pasos para reproducir*
+
+# Ingresar con un usuario que tenga múltiples direcciones y/o múltiples clientes asociados.
+# Seleccionar un cliente A y armar un carro con productos.
+# Cambiar la dirección dentro del mismo cliente _o_ cambiar completamente a un cliente B.
+# El sistema mantiene el carro del cliente A sin limpiarlo ni actualizarlo.
+
+h2. *📌 Comportamiento actual (Erróneo)*
+
+h3. *1. Carrito persiste incorrectamente*
+
+El cliente no se da cuenta de que mantiene productos del carro anterior.
+Si envía el pedido, estará ingresando productos que *no necesita*, generando errores operacionales.
+
+h3. *2. Inconsistencia entre ID de cliente e ID de dirección*
+
+Cuando se cambia de cliente:
+
+* Se actualiza *el pagador* (cliente nuevo).
+* *NO* se actualiza el *ID de dirección*, que queda asociado al cliente anterior.
+
+Esto provoca que en SAP el pedido llegue con:
+
+* *Pagador*: Cliente nuevo
+* *Dirección*: Cliente anterior
+
+Resultado: el pedido se despacha a la *dirección equivocada*.
+
+h2. *📌 Comportamiento esperado*
+
+* Al cambiar de cliente o cambiar de dirección, el *carrito debe limpiarse completamente* y reiniciar precios, cantidades y dirección.
+* El sistema debe asociar *correctamente* el ID de dirección perteneciente al cliente seleccionado.
+* No debe existir mezcla de información entre clientes diferentes.
+
+h2. *📌 Impacto*
+
+* Riesgo alto de *errores de despacho*.
+* Pedidos ingresados con productos incorrectos.
+* Inconsistencias de datos entre PIA y SAP.
+* Impacto directo en clientes, logística y facturación.
+* Errores en fechas de despacho 
+
+!image-20251128-013853.png|width=1001,alt=""image-20251128-013853.png""!
+
+
+
+!image-20251128-002219.png|width=666,alt=""image-20251128-002219.png""!
+
+!20251128-0249-40.8667002.mp4|width=1001,alt=""20251128-0249-40.8667002.mp4""!",27/Nov/25 9:23 PM,"El carrito en PIA no se actualiza al cambiar de cliente o dirección, manteniendo productos y precios del cliente anterior, o la dirección ID incorrecta. Esto genera pedidos con productos erróneos y despachos a direcciones equivocadas, causando inconsistencias críticas entre PIA y SAP.
+DEPENDENCIA: SAP"
+Error ,PIAORDERS-3370,37493,Productos no ampliados se muestran en PIA,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detectó que en PIA se está mostrando todo el portafolio de productos en todos los centros. Sin embargo, solo deberían visualizarse los productos ampliados correspondientes a cada centro. 
+
+dejo  evidecia 
+
+Cliente FS6881
+
+Centro FS05
+
+SKU  104549540// 104549500 // 104549510 // 104549520 // 104549530
+
+!image-20251127-132224.png|width=1001,alt=""image-20251127-132224.png""!
+
+!image-20251127-132305.png|width=1001,alt=""image-20251127-132305.png""!",27/Nov/25 10:18 AM,"En PIA, se visualiza el portafolio completo de productos en todos los centros, cuando solo deberían mostrarse los productos ampliados o autorizados para cada centro específico. Esto provoca una visualización incorrecta de productos para el cliente y centro seleccionados."
+Error ,PIAORDERS-3362,37353,"Google Analytics, PIA PURCHASE COMPLETED",Highest,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,Sprint 58,,,,,,,"Se detecta una inconsistencia en métricas de GA4  pia_purhcase_completed GA4 Funnel ya que está muy bajo en comparación con las compras finalizadas.
+
+!image-20251121-142805.png|width=666,alt=""image-20251121-142805.png""!",21/Nov/25 11:34 AM,Se observa una inconsistencia donde el evento `pia_purchase_completed` en GA4 registra un número de conversiones significativamente inferior a las compras finalizadas. Esto afecta la precisión de las métricas del embudo de GA4.
+Error ,PIAORDERS-3361,37352,Problema al eliminar tarjeta en el método de pago,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 60,,,,,,,"Se detecta que cliente no puede eliminar la tarjeta en el método de pago. Error “500 Internal Server Error”
+
+Mail cliente: [admxburger@gmail.com|mailto:Admxburger@gmail.com] 
+
+Método de pago 
+{{""ZE01""}}
+
+Request: [https://dyq80dx3tf.execute-api.us-east-1.amazonaws.com/V1/card-subscriptions/019a9f0d-f5d6-76db-a9ba-6b79af0c9bcc|https://dyq80dx3tf.execute-api.us-east-1.amazonaws.com/V1/card-subscriptions/019a9f0d-f5d6-76db-a9ba-6b79af0c9bcc]
+
+El error no sucede en ambiente de Testing.
+
+!image-20251121-133347.png|width=666,alt=""image-20251121-133347.png""!
+
+!image-20251121-133505.png|width=666,alt=""image-20251121-133505.png""!",21/Nov/25 10:37 AM,"El cliente no puede eliminar una tarjeta de pago asociada al método ZE01, recibiendo un error '500 Internal Server Error'. Este problema se reproduce en producción, pero no en el ambiente de testing."
+Error ,PIAORDERS-3359,37316,Creación de cliente no se asocia al centro correcto ,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Cliente FS34136 no puede visualizar productos, según lo revisado por el equipo de Arquitectura, el usuario [marisela@pascucci.cl|mailto:marisela@pascucci.cl] no tenía los permisos agregados en *userPermissions-prod* DynamoDB:
+
+Usuarios en *Cognito* (2):
+
+!image-20251120-173623.png|width=770,alt=""image-20251120-173623.png""!
+
+Usuarios en *userPermissions-prod* (1):
+
+!image-20251120-173540.png|width=770,alt=""image-20251120-173540.png""!",20/Nov/25 1:58 PM,"Cliente FS34136 no puede visualizar productos debido a que el usuario asociado (marisela@pascucci.cl) no tiene los permisos agregados en *userPermissions-prod* DynamoDB. Existe una inconsistencia en el número de usuarios entre Cognito y *userPermissions-prod*, indicando un fallo en la asignación de permisos al crear el cliente."
+Error ,PIAORDERS-3357,37243,"No se visualizan productos, clientes B2C.",Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 58,,,,,,,"Se detecta que clientes B2C, luego de generar el autoenrolamiento y realiza el primer ingreso no puede visualizar los productos
+
+!image-20251119-211503.png|width=666,alt=""image-20251119-211503.png""!",19/Nov/25 6:15 PM,"Clientes B2C, tras completar el autoenrolamiento y realizar su primer ingreso, no pueden visualizar los productos disponibles en la plataforma."
+Error ,PIAORDERS-3356,37210,Validación de formato RUT PIAMARKET,High,Done,Yusy Pezoa,712020:fa37f303-8c7d-4e0b-b3b3-8751b8730c1e,,,,,,,,"Se debe corregir el RUT que no admita “Puntos” cuando se enrola el cliente en [https://www.piamarket.cl/piamarket|https://www.piamarket.cl/piamarket|smart-link] como se muestra en la siguiente imagen:
+
+!image-20251119-190934.png|width=666,alt=""image-20251119-190934.png""!
+
+Esto sucede en Mobile, no en Desktop.",19/Nov/25 4:09 PM,"El campo RUT en el proceso de enrolamiento de clientes en la versión móvil de Piamarket.cl permite la inclusión de ""puntos"", lo cual es incorrecto y debe ser corregido para asegurar una validación de formato adecuada. Este error no se presenta en la versión de escritorio."
+Error ,PIAORDERS-3354,37176,PIAMARKET Problema en la recuperación de contraseña,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detectó el siguiente BC388-1 | 20164189-6 | Vittorio Signorio presentó problemas en el proceso de autoenrolamiento B2C.
+
+!image-20251119-132848.png|width=281,alt=""image-20251119-132848.png""!
+
+Les pido me ayuden a entender su estado en cognito por favor, necesito saber si:
+
+# Recibió correctamente el mail con la clave temporal.
+# Hizo su cambio de calve temporal.
+# Se deben revisar flujos Mobile y Desktop.
+
+Antecedente: por lo que me comentaron el cliente trató de cambiar su clave pero no resultó, por eso creo que primero tenemos que saber si logró los dos puntos 1 y 2 anteriormente indicados.",19/Nov/25 10:31 AM,"El usuario Vittorio Signorio experimenta un problema con el proceso de autoenrolamiento/recuperación de contraseña B2C. No se pudo confirmar si recibió la clave temporal o si logró cambiarla, lo que indica un fallo en el flujo de restablecimiento de contraseña tanto en Mobile como en Desktop."
+Error ,PIAORDERS-3353,37142,Error 400 por número de teléfono,Medium,To Do,alexander.burgos,712020:bd400d57-6b33-41e6-9abd-1de5cb9fbf58,,,,,,,,Se debe revisar el error 400 al digitar el número de teléfono en el autoenrolamiento B2C.,18/Nov/25 10:24 PM,Se reporta un Error 400 al digitar el número de teléfono durante el proceso de autoenrolamiento B2C.
+Error ,PIAORDERS-3352,37109,Problema al procesar el pedido mediante medio de pago,Highest,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,,,,,,,,"El problema es que cuando algunos clientes, 4 clientes hasta ahora, intentan comprar y el servicio de pedido les indica que no se puede realizar el pedido. El servicio de línea de crédito, que se lo está trayendo también viene incorrecto. Entonces yo le pedí a (Back) Jonatan que modificará el servicio de línea de crédito para que regresarse ese valor y tomar el ID. El Front lo pudiera rescatar y pudiera crear. Giraldo yo probé el flujo aparte y funciona perfecto. Lo que yo no he podido todavía, es analizar la causa raíz del problema.
+
+!image-20251118-174248.png|width=281,alt=""image-20251118-174248.png""!
+
+!image-20251118-174302.png|width=281,alt=""image-20251118-174302.png""!
+
+FS18781 [alecerdacocina@gmail.com|mailto:alecerdacocina@gmail.com]
+
+!image-20251118-174344.png|width=288,alt=""image-20251118-174344.png""!
+
+FS2065-2
+
+!image-20251118-174404.png|width=297,alt=""image-20251118-174404.png""!
+
+[danielacortes.carretera@gmail.com|mailto:Danielacortes.carretera@gmail.com]",18/Nov/25 2:44 PM,"Clientes no pueden completar pedidos debido a que el servicio de línea de crédito retorna información incorrecta, impidiendo que el servicio de pedidos procese la solicitud. Se ha solicitado una modificación al backend para corregir la respuesta del servicio de línea de crédito y permitir al FrontEnd rescatar la información necesaria."
+Error ,PIAORDERS-3351,37076,Error en devolución Transbank,High,Done,Gonzalo Esteban Doren Collins,712020:8395d9eb-af5a-43aa-a8b4-9ec2fe913543,,,,,,,,"Para los pedidos SAP 22332289, 22349104 y 22314166 el sistema determinó una diferencia a favor del cliente entre lo pagado inicialmente vía OneClick y lo finalmente facturado. Cuando se gatilló el flujo para devolver el dinero por esta vía, la respuesta del servicio fue 502 Bad Gateway.
+
+!image-20251118-212211.png|width=611,alt=""image-20251118-212211.png""!
+
+Se levanta ticket a Transbank, recibiendo la siguiente respuesta:
+
+!image-20251118-212239.png|width=947,alt=""image-20251118-212239.png""!
+
+El equipo de negocio esta solicitando aclaración con nuestro Ejecutivo de Transbank, ya que no queda clara la respuesta.",18/Nov/25 10:36 AM,"El proceso de devolución de dinero vía OneClick falló con un error ""502 Bad Gateway"" para pedidos SAP específicos donde existía una diferencia a favor del cliente. La respuesta de Transbank al ticket levantado no es clara y requiere una aclaración adicional. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3350,37075,Error en lógica de Expediciones,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se debe revisar la lógica, que cuando existe un feriado se asigna la fecha de horario de corte del día siguiente. ",18/Nov/25 9:51 AM,"La lógica de asignación de la fecha de horario de corte para expediciones es incorrecta durante los feriados, ya que actualmente asigna la fecha y hora del día siguiente en lugar de considerar el día feriado."
+Error ,PIAORDERS-3342,37033,Error en filtro de categorias y buscador,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Actualmente tenemos errores en el buscador y filtro antiguo de categorias:
+
+* Buscador: actualmente al hacer cualquier otra accion no see limpia el buscador
+* Filtro Categorias: Actualmente no es posible borrar filtro de categorias en Mobile (no se ven todas )
+
+dejo evidencia 
+
+Buscador:
+
+!20251117-1440-30.5922449.mp4|width=845,alt=""20251117-1440-30.5922449.mp4""!
+
+
+
+Filtro de categorias mobile
+
+!20251117-1441-34.6499285.mp4|width=845,alt=""20251117-1441-34.6499285.mp4""!",17/Nov/25 11:35 AM,"El buscador no se limpia automáticamente al realizar otras acciones. En la versión móvil, no es posible borrar los filtros de categorías debido a que las opciones no son completamente visibles."
+Error ,PIAORDERS-3339,37030,Error al seleccionar dirección,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se ha detectado un error en el proceso de selección de dirección por parte del cliente.
+Cuando el usuario elige una dirección, esta *no queda guardada* en la sección _Datos del Cliente_, quedando el campo completamente en blanco.
+
+h3. *Comportamiento esperado*
+
+* Al seleccionar una dirección, esta debe *almacenarse y visualizarse correctamente* en _Datos del Cliente_.
+
+h3. *Comportamiento actual*
+
+* El cliente selecciona una dirección.
+* Al revisar _Datos del Cliente_, el campo de dirección aparece *vacío*.
+* La información no se guarda ni persiste.
+
+h3. *Impacto del error*
+
+Este fallo genera un problema crítico en la lógica de despacho:
+
+* Si el cliente selecciona una dirección que habilita *despacho express*, inicialmente el sistema muestra esta opción como disponible.
+* Pero al volver a _Datos del Cliente_, la dirección se muestra en blanco.
+* Al intentar volver a seleccionar la misma dirección, el sistema *deshabilita despacho express*, causando inconsistencia y afectando la experiencia de compra.
+
+dejo evidencia 
+
+!20251117-1354-39.2926385.mp4|width=845,alt=""20251117-1354-39.2926385.mp4""!",17/Nov/25 10:48 AM,"El sistema no guarda ni persiste la dirección seleccionada por el usuario en la sección ""Datos del Cliente"", dejando el campo en blanco. Esto provoca una inconsistencia en la lógica de despacho, deshabilitando opciones como el despacho express."
+Error ,PIAORDERS-3338,37015,Error en el ordenamiento por disponibilidad,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,"El dia Viernes se detecto que el ordenamiendo por disponibilidad ya no estaba funcionando, se debe corregir ya que estamos mostrando productos sin stock por ensima de los productos disponibles.",17/Nov/25 9:26 AM,"El ordenamiento por disponibilidad no está funcionando, mostrando productos sin stock por encima de los productos disponibles. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3336,36981,Error en dirección de facturación,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detecto un error en la direccion de facturacion que se encuantra en el Check Out se debe corregir y tomar mismos datos de informacion de empresa y Resumen de mi cuenta 
+
+Check Out:
+
+!image-20251117-121531.png|width=806,alt=""image-20251117-121531.png""!
+
+Resumen de mie cuenta:
+
+!image-20251117-121554.png|width=845,alt=""image-20251117-121554.png""!
+
+informacion de empresa:
+
+!image-20251117-121626.png|width=845,alt=""image-20251117-121626.png""!",15/Nov/25 3:59 PM,La dirección de facturación mostrada en el Check Out es incorrecta y difiere de la información registrada en 'Información de empresa' y 'Resumen de mi cuenta'. Es necesario que los datos de facturación sean consistentes entre estas secciones.
+Error ,PIAORDERS-3329,36942,Error despacho express (mobile),Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,"!image-20251114-125814.png|width=266,alt=""image-20251114-125814.png""!",14/Nov/25 9:55 AM,Se ha detectado un error que afecta el proceso de despacho express en la interfaz móvil.
+Error ,PIAORDERS-3327,36904,No se puede crear banner por SKU,Highest,Done,Jonatan Terrazas,63a07c964bc858b303cb35cb,Sprint 56,,,,,,,"mantenedor de bbaner
+no se puede  crear banner por SKU esta dando un 500
+
+!image-20251114-002725.png|width=266,alt=""image-20251114-002725.png""!",13/Nov/25 9:26 PM,"Al intentar crear un banner por SKU desde el mantenedor de banners, el sistema arroja un error 500. Esto impide la creación de nuevos banners asociados a SKUs."
+Error ,PIAORDERS-3326,36870,Problema en la navegación de Categorías,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,"!WhatsApp Video 2025-11-13 at 15.53.09 (b2e764ec-c0ff-4b7e-b53f-710403f50bfa).mp4|width=320,alt=""WhatsApp Video 2025-11-13 at 15.53.09.mp4""!",13/Nov/25 3:59 PM,Se observa un problema durante la navegación en las categorías de productos. El comportamiento específico del error y su manifestación se detallan en el video adjunto.
+Error ,PIAORDERS-3325,36837,Ordenamiento de categorias,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,,13/Nov/25 1:07 PM,"El ordenamiento de las categorías no funciona correctamente, resultando en una visualización incorrecta de los elementos para el usuario."
+Error ,PIAORDERS-3324,36833,Categoria Quesos,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,"para todos los SKUs de peso variable, y pertenecientes a la categoría “QUESOS” en la descripción en cualquier listado, así como en la página de detalle del producto, cambiar la palabra “Caja“ por “Pieza“.",13/Nov/25 9:45 AM,Se requiere modificar la palabra 'Caja' por 'Pieza' en las descripciones de listados y páginas de detalle de producto. Esta modificación aplica únicamente para los SKUs de peso variable dentro de la categoría 'QUESOS'.
+Error ,PIAORDERS-3323,36800, No se muestra correctamente los productos al aplicar múltiples filtros de marca,Highest,Done,Renzo Condori,631604c38473817d7d055763,Sprint 56,,,,,,,"*Descripción:*
+Se identificó un problema con el comportamiento del filtro de marcas.
+Cuando el usuario aplica más de una marca como filtro, los productos correspondientes a la primera marca desaparecen, mostrando únicamente los de la segunda marca seleccionada.
+*Resultado actual:*
+Al seleccionar una segunda marca, se reemplaza el filtro anterior en lugar de combinar ambos resultados, mostrando solo los productos de la última marca filtrada.
+*Resultado esperado:*
+El sistema debe mostrar los productos que correspondan a *todas las marcas seleccionadas*, combinando los resultados de las marcas activas y manteniendo visible la información de ambas.
+*Evidencia:*
+
+!2025-11-12_13-37-03.mp4|width=544,alt=""2025-11-12_13-37-03.mp4""!",12/Nov/25 2:40 PM,"Al aplicar múltiples filtros de marca, el sistema solo muestra los productos de la última marca seleccionada, reemplazando el filtro anterior en lugar de combinar los resultados. Se espera que el sistema muestre los productos correspondientes a todas las marcas seleccionadas."
+Error ,PIAORDERS-3317,36661,Identificación de mensajes de respuesta desde Transbank,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 60,,,,,,,"Se detecta, que al momento de incorporar / enrolar la tarjeta de medido de pago, la página queda en blanco y no enrola la tarjeta para realizar el pago.
+
+Evidencia en video adjunto.
+
+Cliente: FS39793-1 GASTRONOMIA RVZ SPA 77439076-6 ( ALONSO DE CÓRDOVA 4156 VITACURA [tamara@caobabar.cl|mailto:tamara@caobabar.cl]
+
+!WhatsApp Video 2025-11-10 at 11.18.41.mp4|width=480,alt=""WhatsApp Video 2025-11-10 at 11.18.41.mp4""!
+
+!WhatsApp Video 2025-11-10 at 11.20.14.mp4|width=480,alt=""WhatsApp Video 2025-11-10 at 11.20.14.mp4""!
+
+
+",10/Nov/25 12:20 PM,"Al intentar enrolar una tarjeta de pago a través de Transbank, la página queda en blanco y el proceso de incorporación de la tarjeta falla, impidiendo realizar pagos."
+Error ,PIAORDERS-3314,36594,Diferencia de precio entre detalle de producto y valor mostrado al agregar al carrito,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detecta una *diferencia en el precio mostrado en la vista de detalle del producto versus el precio final al agregarlo al carrito*.
+El caso reportado corresponde al siguiente producto:
+
+* *Código FS:* FS35410
+*  104545310
+
+En el ejemplo adjunto se observa que el valor visualizado en la ficha del producto no coincide con el total calculado al incorporarlo al carrito.
+
+!image-20251107-123502.png|width=266,alt=""image-20251107-123502.png""!",07/Nov/25 9:34 AM,Se detecta una diferencia de precio entre la vista de detalle del producto (FS35410) y el valor final mostrado al agregarlo al carrito. El precio visualizado en la ficha no coincide con el total calculado en el carrito.
+Error ,PIAORDERS-3298,36465,Eliminar mensaje de información mayor a 90 días en el filtro de pedidos,Medium,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 56,,,,,,,"Actualmente, en el flujo de _Mi cuenta → Mis pedidos → Filtrar pedidos_, se muestra un mensaje informativo que indica:
+
+“Si necesitas información mayor a 90 días, comunícate con el centro de contacto comunicándote por Whatsapp al +56 9 2730 8519 o escribe a [cco@icbfs.cl|mailto:cco@icbfs.cl]”.
+
+Este mensaje ya no aplica a la lógica actual del sistema y debe ser eliminado.
+
+
+
+!image-20251106-010545.png|width=312,alt=""image-20251106-010545.png""!",05/Nov/25 9:51 PM,"El mensaje informativo ""Si necesitas información mayor a 90 días..."" en la sección ""Mi cuenta → Mis pedidos → Filtrar pedidos"" es obsoleto y debe ser eliminado. Este texto ya no aplica a la lógica actual del sistema."
+Error ,PIAORDERS-3297,36464,"Visualizar nombre y apellido en mi perfil, B2C",High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,"Se detecta que en “Mi Perfil” B2C solo indica el nombre, no viene el apellido:
+
+!image-20251105-203209.png|width=499,alt=""image-20251105-203209.png""!
+
+El servicio viene solo name:
+
+!image-20251105-203242.png|width=663,alt=""image-20251105-203242.png""!
+
+Se debe revisar si tiene el family_name en los atributos, hay que validar el formulario de enrolamiento a verificar si se están enviando bien los valores a Cognito.",05/Nov/25 5:35 PM,"En la sección ""Mi Perfil"" del B2C, solo se muestra el nombre del usuario y no el apellido. Es necesario verificar los atributos del servicio para asegurar que `family_name` esté presente y validar el formulario de enrolamiento a Cognito para la correcta captura de ambos valores."
+Error ,PIAORDERS-3290,36422,Problema en la función de volver atrás en el paginador de “Mi cuenta”,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 57,,,,,,,,05/Nov/25 12:02 AM,"El paginador de ""Mi cuenta"" presenta un problema en la función de volver atrás, lo que impide la navegación correcta entre las páginas."
+Error ,PIAORDERS-3249,36231,Notificaciones de DrivIn. FIX de creación de cliente en SAP ,High,Done,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,,,,,,,,"Se detecta, que las notificaciones mediante DrivIn no están siendo efectivas, esto se presenta para los clientes B2X, se comenzará con los B2C, se realizó a mano el cambio, pero la mejora está en QA, se deben realizar unas pruebas de crear clientes y que veamos que quede en ambos tipos de pagador y el solicitante  y con eso también lo pasamos para acortar de raíz el problema.
+
+Link del Excel con los clientes B2C: [https://icbfsfood-my.sharepoint.com/:x:/g/personal/gdoren_icbfs_cl/EfX6H_ksGRFPndxHCfUBziYB5zhTTj1W224WMwO41BiBZA?wdOrigin=TEAMS-MAGLEV.p2p_ns.rwc&wdExp=TEAMS-TREATMENT&wdhostclicktime=1762170800654&web=1|https://icbfsfood-my.sharepoint.com/:x:/g/personal/gdoren_icbfs_cl/EfX6H_ksGRFPndxHCfUBziYB5zhTTj1W224WMwO41BiBZA?wdOrigin=TEAMS-MAGLEV.p2p_ns.rwc&wdExp=TEAMS-TREATMENT&wdhostclicktime=1762170800654&web=1|smart-link] 
+
+# Se realiza corrección de 266 cliente B2C en PRD. *OK Check.*
+# Se debe aplicar FIX en PRD, ya que las pruebas fueron correctas en QA. Este FIX permitirá que el cliente se cree en SAP sin perder el campo en pagador y solicitante. → [~accountid:712020:8395d9eb-af5a-43aa-a8b4-9ec2fe913543] por favor apoyo para pasar a PRD.",30/Oct/25 11:40 AM,"DrivIn notifications son ineficaces para clientes B2X/B2C debido a una falla en la creación de clientes en SAP, afectando los campos ""pagador"" y ""solicitante"". Un FIX validado en QA requiere ser desplegado a PRD. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3239,36126,Ajuste visual del carrito de compras en versión móvil (no muestra cantidad ni controles),High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 56,,,,,,"En la versión móvil del carrito de compras no se visualiza la *cantidad comprada* ni los *controles para agregar o quitar unidades*.
+El problema impide al usuario modificar la cantidad directamente desde el carrito.
+Se debe revisar el layout responsivo del componente y asegurar que los elementos de cantidad y control sean visibles y funcionales en dispositivos móviles.
+
+!Video_20251027_132107_538_1.mp4|width=320,alt=""Video_20251027_132107_538_1.mp4""!",27/Oct/25 3:07 PM,"En la versión móvil del carrito de compras, no se visualizan la cantidad comprada ni los controles para ajustar unidades, impidiendo al usuario modificar las cantidades directamente. Se requiere revisar el layout responsivo para asegurar la visibilidad y funcionalidad de estos elementos."
+Error ,PIAORDERS-3237,36123,Problema de visualización de Productos en PIA ,Highest,Done,Gonzalo Esteban Doren Collins,712020:8395d9eb-af5a-43aa-a8b4-9ec2fe913543,,,,,,,,"Se comienza a levantar por asesores, que 122 productos  no se visualizan en PIA.En la  revisión, analizamos que algunos productos se perdieron su configuración en la tabla de mantención de SAP lo que dejo los campos Customer Type y Visible for Sale de PIA vacíos. Esto ejerció que los productos no sean visibles para compra en PIA. 
+
+Se asigna al equipo SAP, ya que está actualizando los productos para que vuelvan a tener su configuración original. 
+
+Se adjuntan los 122 SKU de productos.",27/Oct/25 12:57 PM,"122 productos no se visualizan en PIA porque perdieron su configuración en la tabla de mantención de SAP, dejando los campos `Customer Type` y `Visible for Sale` de PIA vacíos e impidiendo su visibilidad para la compra. DEPENDENCIA: SAP."
+Error ,PIAORDERS-3236,36117,Errores en mensaje de Autoenrolamiento b2b ,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 57,,,,,,"Se identifica un problema en las validaciones del formulario b2b: cuando falla la validación de *correo*  o *businessId*, el sistema *no muestra el mensaje de error al usuario* y, en su lugar, *despliega el mensaje de éxito*, generando confusión",27/Oct/25 10:53 AM,"En el formulario de autoenrolamiento B2B, cuando fallan las validaciones de correo o businessId, el sistema muestra un mensaje de éxito en lugar del error correspondiente, generando confusión al usuario."
+Error ,PIAORDERS-3232,36087,Ingreso a la URL de PIA mediante combinaciones ,Highest,Done,David Mendez,712020:7b94b335-5452-48c5-b69b-dc13254b6c8b,,,,,,,,"Si bien, se realiza el ingreso correcto mediante las siguientes URLs ([https://www.pia.icbfs.cl/login)|https://www.pia.icbfs.cl/login)]  / ([https://pia.icbfs.cl/login|https://pia.icbfs.cl/login]) a PIA, se requiere que resuelva estas dos siguientes combinaciones por el momento:
+
+“[https://www.pia.icbfs.cl/products/search|https://www.pia.icbfs.cl/products/search] “  “[https://pia.icbfs.cl/products/search|https://pia.icbfs.cl/products/search]” 
+
+Ya que actualmente, los cliente acceden a los link anteriormente declarados. 
+
+Por favor validar bien el cambio, antes de estar en PRD.",24/Oct/25 2:51 PM,Los clientes no pueden acceder a la sección de búsqueda de productos de PIA a través de las URLs directas (con y sin 'www'). Es necesario asegurar que las combinaciones '[https://www.pia.icbfs.cl/products/search](https://www.pia.icbfs.cl/products/search)' y '[https://pia.icbfs.cl/products/search](https://pia.icbfs.cl/products/search)' resuelvan correctamente.
+Error ,PIAORDERS-3230,36084,Problema en la creación de usuario PIA para un cliente B2B.,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 56,,,,,,"Problema en la creación de usuario PIA para un cliente B2B que ya existe mediante el formulario.
+
+El problema es cuando intenta enrolarse un cliente que ya existe en ICBFS, el servicio retorna que el correo existe o que el rut existe lo que debe impedir mostrar el mensaje de éxito al cliente y levantar los mensajes en rojo en los campos para que se corrija la información proporcionada y se haga efectiva la creación. Se muestra el mensaje que indica que esta enrolado, el cual no sucede.",24/Oct/25 1:19 PM,"Al intentar crear un usuario PIA para un cliente B2B ya existente, el formulario muestra un mensaje de éxito incorrecto. Aunque el servicio detecta la duplicidad por RUT o correo, la interfaz falla en mostrar los errores de validación correspondientes en los campos."
+Error ,PIAORDERS-3227,36060,Ajuste de imagen y comportamiento responsivo en login PIA Market,Medium,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 61,,,,,,"Se detecta un problema de visualización en la página de login de PIA Market en resoluciones intermedias (entre 768 y 1024 px, iPad horizontal).
+La imagen lateral se corta o se deforma debido al comportamiento del _div contenedor_.",23/Oct/25 5:44 PM,Problema de visualización en la página de login de PIA Market: la imagen lateral se corta o deforma en resoluciones intermedias (iPad horizontal) debido al comportamiento responsivo del `div` contenedor.
+Error ,PIAORDERS-3159,35889,Problema de actualización del Stock,Medium,To Do,Claudio Santander,712020:2ca6a998-97f0-4d74-b35b-c10f87af075e,,,,,,,,"Se detecta un problema de stock con los siguientes SKU:
+
+* 104524440 MUFFIN CHOCOLATE CHIPS 115 g
+* 104523170 MIX DE MINI DONUT POPPIES 18 g
+
+Según la revisión, Data Lake cuenta con la actualización del stock, pero existe diferencia en OpenSearch.
+
+*Historial:*
+
+1.- El día 13.10.25 a las 20:09:46 se crea en Sap el pedido 22134342 proveniente del id pia 0000090924 con los materiales:
+
+   1.1.- 104254150 DONUT RELLENA CHOCOLATE AVELLANA  68 g
+
+   1.2.- 104524440 MUFFIN CHOCOLATE CHIPS 115 g
+
+   1.3.- 104523170 MIX DE MINI DONUT POPPIES 18 g
+
+En ese momento del dia (20:09 hrs), solo el 104254150 DONUT RELLENA tenia stock disponible en sap, de echo, fue el único material que se facturó.
+
+El material 104524440 MUFFIN CHOCOLATE CHIPS 115 g inició la jornada del 13.10 con 1 C30 en stock, pero este fue reservado al pedido 22128937 (creado en ICBET) a las 10:13 am
+
+El material 104523170 MIX DE MINI DONUT POPPIES 18 g inicio la jornada del 13.10 con existencia, y dejó de tener disponibilidad a las 14:09
+
+2.- Posteriormente, el día 15.10 el cliente genera un nuevo pedido, el documento SAP es 22148457, PIA 0000091695, creado a las 11:13, el detalle de este fue:
+
+    2.1.- 104523170 MIX DE MINI DONUT POPPIES 18 g
+
+   2.2.- 104542900 MUFFIN CHOCOLATE CHIPS PAVESI 115 G
+
+ El MUFFIN CHOCOLATE CHIPS PAVESI 115 G salió facturado sin problema el material 104523170 MIX DE MINI DONUT POPPIES 18 g volvió a tener quiebre, ya que desde las 14:09 del 13.10 no volvió a tener existencia",20/Oct/25 10:17 AM,"Existe una inconsistencia en la actualización del stock para los SKUs 104524440 y 104523170, donde Data Lake refleja el stock correcto pero OpenSearch presenta valores diferentes, afectando la disponibilidad en pedidos. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3158,35888,Inconsistencia en datos del funnel de compra en Google Analytics,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 56,,,,,,"Se detecta una inconsistencia en métricas de GA4 para el funnel de compra.
+El evento {{pia_purchase_completed}} está registrando *más ocurrencias* que los eventos previos del funnel ({{pia_cart_created}} y {{pia_checkout_started}}), lo que no debería ocurrir en una secuencia lógica de conversión.
+
+*Evidencia (GA4):*
+
+||Evento||Total eventos||
+|{{pia_purchase_completed}}|21.439|
+|{{pia_cart_created}}|15.783|
+|{{pia_checkout_started}}|14.083|
+
+Esto sugiere que el evento {{purchase}} podría estar siendo registrado de forma duplicada o con un scope distinto (probablemente a nivel evento y no usuario/sesión).",20/Oct/25 10:09 AM,"El funnel de compra de GA4 presenta una inconsistencia, donde el evento `pia_purchase_completed` registra más ocurrencias que los eventos previos `pia_cart_created` y `pia_checkout_started`. Esto sugiere un posible registro duplicado o un problema de scope en el evento de compra."
+Error ,PIAORDERS-3157,35887,"Problema técnico, al querer visualizar mi perfil B2C.",High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 55,Sprint 56,,,,,,"No se visualiza la información de “Mi Perfil” en clientes B2C:
+
+!image-20251020-120833.png|width=666,alt=""image-20251020-120833.png""!",20/Oct/25 9:09 AM,"Los clientes B2C no pueden visualizar la información de su sección ""Mi Perfil"". Al intentar acceder, la página no carga los datos del perfil correctamente."
+Error ,PIAORDERS-3145,35828,Redirección PIAMarket - TBK,Highest,Done,Arlenys Figueiras,5ede5cc7283ae50ab5779842,,,,,,,,"Al momento de volver ya sea en caso de éxito o anulación de la transacción  desde TBK hasta PIAMarket, la redirección falla y te lleva directamente hasta [https://pia.icbfs.cl/login|https://pia.icbfs.cl/login|smart-link] , impidiendo concretar el enrolamiento de la tarjeta  y la compra.
+
+Al volver a ingresar el enrolamiento no se aprecia para poder concretar la compra.
+
+Antecedente adicional: en PIA no ocurre el error.
+
+[~accountid:712020:56d28815-573f-4481-b265-8cf50e2780ab] [~accountid:5ede5cc7283ae50ab5779842] [~accountid:631604c38473817d7d055763] 
+
+[~accountid:70121:5c152139-8e39-45d9-bf0f-338a7912be8b] [~accountid:712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68] [~accountid:712020:f3361c22-022e-43d6-a1e5-1b26f05af596] ",16/Oct/25 10:42 PM,"La redirección desde Transbank (TBK) a PIAMarket falla después de una transacción (éxito o anulación), llevando al usuario a la página de login. Esto impide completar el enrolamiento de la tarjeta y la compra, y dicho enrolamiento no es visible al volver a ingresar."
+Error ,PIAORDERS-3072,35540,Productos Semivariables - Problemas de visualización y conversión UN,Highest,Validación Negocio,Hernán Pizarro,712020:735c781f-b4a9-4cda-b8f0-4d07e1055d68,Sprint 62,Sprint 63,,,,Soporte a productos semivariables en PIA Pedidos: visualización y conversión de unidades corregidas,,"Se detecta que para los productos semi-variables, no se vizualiza correctamente la unidad de medida abierta por ejemplo 104521670. Se observa Unidad y debiese ser Pieza 0,24 KG según la configuracion de SAP. Al mismo tiempo al comprar esta unidad de medida llega de forma incorrecta la unidad de medida a SAP. El resultado esperado debiese ser que a SAP para el pedido lleguen KG pero llegan UN
+
+ Para la corrección se debe ejecutar 3 actividades:
+
+# Se creará un atributo nuevo en el producto que indique el tipo de producto (Equipo Datos):
+
+Campo: materialType
+
+* Tipo: String (VARCHAR)
+* Valores: ""Peso_fijo"", ""Peso_variable"", ""Peso_semivariable""
+
+ 2.  Con el nuevo campo se podrá ejecutar la conversión correcta de la UN para el envió del los KG en SAP y visualización en Historial de pedidos (2Brains) 
+
+# Problemas de visualización y conversión UN en productos Semivariables: Con el nuevo campo se podrá interpretar correctamente el tipo de UN para la visualizacion el producto y su unidad de medida para la venta (2Brains)
+
+Ej: En este caso debiese decir Pieza de 0,24 Kg
+
+!Captura de pantalla 2025-10-09 a la(s) 6.52.22 p.m..png|width=41.66666666666667%,alt=""Captura de pantalla 2025-10-09 a la(s) 6.52.22 p.m..png""!
+
+
+
+[~accountid:631604c38473817d7d055763] [~accountid:63974c1576fb74a9514200c0] [~accountid:712020:56d28815-573f-4481-b265-8cf50e2780ab] [~accountid:61cc902ae763790068aedcd5] ",09/Oct/25 6:19 PM,"Para productos semivariables, la unidad de medida se visualiza incorrectamente (ej. ""UN"" en vez de ""Pieza 0,24 KG"") y se envía de forma errónea a SAP, donde se esperan KG pero llegan UN. Esto requiere una correcta interpretación y conversión de la UN para la visualización y el envío a SAP. DEPENDENCIA: SAP."
+Error ,PIAORDERS-3067,35531,Presentación de Peso Semi Variable.,Highest,Done,Claudio Santander,712020:2ca6a998-97f0-4d74-b35b-c10f87af075e,,,,,,,,"Se debe considerar la presentación de la apertura de caja en el *“Peso Semi Variable”*  desde el inicio del dato Data Lake con atributos en OpenSearch *->(Peso fijo, peso variable, semi variable) y este se entregue al Backend de PIA.*
+
+Adicional, todo producto Semi Variable que se compre por pieza (UN) debe viajar a SAP con su unidad de medida de venta (KG) Ejemplo: SKU 104521670…
+
+!image-20251009-203240.png|width=800,height=324,alt=""image-20251009-203240.png""!",09/Oct/25 5:05 PM,"Se requiere corregir la gestión y presentación del ""Peso Semi Variable"" desde Data Lake a OpenSearch y al Backend de PIA. Además, los productos semi variables comprados por pieza deben enviarse a SAP con la unidad de medida de venta (KG) correcta. DEPENDENCIA: SAP"
+Error ,PIAORDERS-3060,35520,Ajuste de texto en Checkout para productos de peso variable — reemplazar “Cajas” por “Piezas”,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 54,,,,,,,"Durante la revisión de la *corrección de precios y presentación* de los productos con *peso variable*, se detectó en la *etapa de checkout*:
+
+En la vista donde se listan los productos agregados al pedido, el sistema muestra el texto *“X Cajas”*, incluso en casos donde el producto tiene *unidad de venta “Pieza”*.
+
+En la imagen adjunta se marcan los casos en que debería decir *“Piezas”* en lugar de *“Cajas”*.
+
+
+
+!image-20251009-174426.png|width=1881,height=859,alt=""image-20251009-174426.png""!",09/Oct/25 2:43 PM,"En la vista de checkout, los productos con peso variable y unidad de venta ""Pieza"" muestran incorrectamente ""X Cajas"" en lugar de ""X Piezas"". Se requiere ajustar el texto para que coincida con la unidad de venta definida del producto."
+Error ,PIAORDERS-3059,35519,Redireccionamiento de PIAMARKET.,Highest,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 54,Sprint 55,,,,,,"Se debe verificar el redireccionamiento de PIAMARKET al iniciar sesión, ya que actualmente para ciertos usuarios no sucede, uno de los impactos más críticos que al momento de pagar no permite realizar el pago y expulsa de la página.
+
+!image-20251009-164519.png|width=1913,height=1113,alt=""image-20251009-164519.png""!
+
+!image-20251009-164535.png|width=1125,height=2436,alt=""image-20251009-164535.png""!
+
+*Se debe revisar la siguiente página, que NO corresponde a lo solicitado:*
+
+!image-20251009-164639.png|width=556,height=1203,alt=""image-20251009-164639.png""!",09/Oct/25 1:50 PM,"Fallo en el redireccionamiento de PIAMARKET al iniciar sesión para ciertos usuarios, lo que impide completar el pago y expulsa al usuario de la página."
+Error ,PIAORDERS-3058,35515,"Inconsistencias en productos de ""Peso Variable y Semi Variable"" (cálculo, unidad y validación de carrito)",Highest,Done,Renzo Condori,631604c38473817d7d055763,Sprint 54,,,,,,,"Se detectan inconsistencias en el tratamiento de productos de *Peso Variable y Semi Variable*, que afectan el cálculo de precios, la visualización de la unidad de medida y la validación al agregar al carrito.
+
+h4.  Problemas identificados:
+
+# *(Variable) Cálculo de precio incorrecto:*
+#* Caso: _Salmón piel SKU 104543510_.
+#* Actualmente se divide el precio de la caja (10 kg) por 10, cuando el cálculo correcto debería multiplicar el precio por kilo por la equivalencia de la unidad (0,2 kg).
+#* *Debe aplicarse:*
+Precio pieza = Precio por kilo × equivalencia unidad (0,2 kg)
+# *(Variable) Presentación incorrecta de unidad de medida:*
+#* En la ficha de producto y carrito se muestra “Unidad” en lugar de “Pieza (0,2 kg)”.
+#* Debe reflejarse correctamente el valor correspondiente a la equivalencia de la pieza.
+# *(Variable) Error al agregar productos < 1 kg al carrito:*
+## El sistema bloquea la acción al intentar agregar una pieza menor a 1 kg.
+## Se debe ajustar la validación para permitir agregar productos de peso variable o semi variable con peso < 1 kg, respetando su equivalencia configurada.
+# *(Semi Variable) Aún no error, pero se debe revisar los productos de peso semi variable en donde la unidad de venta sea diferente a CJ, ejemplo caso;* tuto pollo SKU 104519180.
+# *(Semi Variable) Incorrecta presentación de pieza para producto de peso semi variable,* atún SKU 104521670, pero precio está correcto.
+
+*CONSIDERACIONES:* Realizar pruebas de regresión, es decir afectar UM que no fueron considerados en los cambios realizados.
+
+Repetir un pedido, desde la lista de compra.",09/Oct/25 10:14 AM,"Se detectan inconsistencias en productos de peso variable y semi variable, afectando el cálculo de precios (división por caja en lugar de multiplicación por equivalencia de unidad), la presentación incorrecta de la unidad de medida, y un error al agregar productos menores a 1kg al carrito."
+Error ,PIAORDERS-3054,35511,Error en pagina últimos documentos,Medium,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 54,Sprint 55,,,,,,"
+
+Se debe revisar el comportamiento de volver atrás de la pagina últimos documentos ya que actualmente al hacerlo pagina no muestra información.
+
+
+
+dejo evidencia.
+
+!20251009-0123-36.2376205.mp4|width=1880,height=1004,alt=""20251009-0123-36.2376205.mp4""!",08/Oct/25 10:25 PM,"Al navegar hacia atrás en la página de ""últimos documentos"", la pantalla queda vacía y no muestra ninguna información. Se necesita revisar el comportamiento de la navegación en dicha página."
+Error ,PIAORDERS-2979,35357,Error en el mantenedor de banners: banners creados no visibles,High,Done,jocelynlopeztrangulao,712020:2292400d-c428-4bc1-bf1f-c796c0ff05bb,Sprint 54,Sprint 55,Sprint 56,,,,,"Se identificó un problema en el mantenedor de banners:
+
+* El viernes se crearon *2 banners*, pero *no se visualizaron* en el sistema.
+* A pesar de que los banners aparecen como *“Finalizados”*, no se muestran en el frontend.
+* El área de *Marketing* tuvo que crear otros *2 banners adicionales* para reemplazarlos.
+* Es necesario revisar y corregir el error para garantizar que los banners creados se muestren correctamente al finalizar.
+
+*Banners afectados:*
+
+* QUESO CREMA
+* QUESOS Y MANTEQUILLAS",07/Oct/25 9:22 AM,"Banners creados en el mantenedor no se visualizan en el frontend, aunque aparecen como ""Finalizados"". Esto obligó a Marketing a crear reemplazos, afectando la correcta publicación de contenido como ""QUESO CREMA"" y ""QUESOS Y MANTEQUILLAS""."
+Error ,PIAORDERS-2970,35326,"Apertura de Productos para clientes B2B, que no deben estar disponibles para la venta de este segmento",Highest,Done,Claudio Santander,712020:2ca6a998-97f0-4d74-b35b-c10f87af075e,,,,,,,,Se aperturaron productos a B2B y hogar muchos productos que no se deberían haber aperturado.,06/Oct/25 10:58 AM,"Productos destinados a segmentos específicos fueron incorrectamente activados y quedaron visibles para clientes B2B y Hogar, cuando no deberían haber estado disponibles para estos segmentos. DEPENDENCIA: SAP"
+Error ,PIAORDERS-2969,35325,Repetición de pedidos de PIA en SAP.,Highest,Done,Felipe Valenzuela Farias,712020:b2f36378-2bf3-4410-9e89-6d0b7fc70002,,,,,,,,"Se reportan pedidos de PIA en SAP, aproximadamente 20 pedidos de ayer  05/10 se repitieron dos o hasta tres veces.",06/Oct/25 10:55 AM,"Se están duplicando pedidos de PIA en SAP, con aproximadamente 20 órdenes del 05/10 repitiéndose 2 o 3 veces. DEPENDENCIA: SAP"
+Error ,PIAORDERS-2968,35321,Problema al repetir un Pedido para los que son generados desde SAP/ICBNet,Medium,En proceso,Aracelli Escobar,712020:979077a7-1ac9-4cea-b794-4490bc79ab49,Sprint 54,Sprint 55,Sprint 62,Sprint 61,Sprint Temporal,,,"Se detecta que al repetir un pedido, este se genera con la cantidad correspondiente a la caja completa (21 KG) en lugar de la cantidad de la pieza.
+
+Se debe revisar el proceso de carga de pedidos en el índice orders de DocumentDB respetando lo siguiente:
+
+||Propiedad||Tipo||Descripción||
+|_id|number|Identificador interno de la orden (MongoDB)|
+|business|object|Información del negocio asociado a la orden|
+|business.id|string|ID del negocio en el sistema|
+|business.name|string|Nombre del negocio|
+|business.rut|string|RUT del negocio (Chile)|
+|cancelReason|string|Motivo de cancelación de la orden (si aplica)|
+|cancelledAt|date/null|Fecha en que fue cancelada (si aplica)|
+|closedAt|date/null|Fecha de cierre de la orden (si aplica)|
+|createdAt|date|Fecha en que la orden fue registrada|
+|invoicedAt|date/null|Fecha en que fue facturada (si aplica)|
+|items[]|array|Productos incluidos en la orden|
+|items.id|string|Identificador del ítem dentro del sistema (texto)|
+|items.name|string|Nombre del producto comprado|
+|items.quantity|number|Cantidad del producto solicitado|
+|items.unitMeasure|object|Unidad de medida de compra del producto|
+|items.unitMeasure.id|string|Identificador de la unidad de medida|
+|items.unitMeasure.name|string|Nombre de la unidad de medida|
+|items.unitMeasure.quantity|number|Factor de conversión asociado|
+|items.price|object|Información del precio unitario|
+|items.price.amount|number|Monto del precio unitario|
+|items.price.currencyCode|string|Código de moneda (ej: CLP)|
+|items.numberLine|number|Número de línea dentro del documento comercial|
+|items.totalPrice|number|Precio total según cantidad|
+|number|Identificador de la orden asociada| |
+|orderId|number|Identificador de la orden en el sistema|
+|seller|object|Información del vendedor asignado|
+|seller.id|string|ID del vendedor|
+|seller.name|string|Nombre del vendedor|
+|shipping|object|Información de entrega|
+|shipping.id|string|Identificador de la dirección u orden de envío|
+|shipping.region|string|Región del envío|
+|shipping.city|string|Ciudad del envío|
+|shipping.commune|string|Comuna del envío|
+|shipping.address|string|Dirección completa del envío|
+|status|object|Estado actual de la orden|
+|status.id|string|Código del estado|
+|status.name|string|Descripción del estado|
+|totalPrice|number|Monto total final de la orden *sin incluir impuestos*|
+|registeredAt|date/null|Fecha en que el pedido fue registrado en SAP (solo tiene valor cuando aplica)|
+|documents[] (obsoleto)|array|Documentos asociados a la orden, *ya no se utiliza* porque ahora se obtienen desde el servicio {{documents}}|
+|documents.id| |number (obsoleto)|
+|documents.pdfUrl|string|URL del PDF del documento (obsoleto)|
+
+La información de los productos debe coincidir con lo indicado en el índice products de la OpenSearch. En caso de necesitar mayor información respecto a este índice, ver [[PIAORDERS-3127] Mapeo de campos índice orders de DocumentDB y el índice products de la OpenSearch - Jira|https://2brains.atlassian.net/browse/PIAORDERS-3127?search_id=57c7cddb-f606-4dfb-b559-b2c668bb7d14]",03/Oct/25 4:42 PM,"Al repetir pedidos originados desde SAP/ICBNet, la cantidad del producto se registra incorrectamente como la caja completa (21 KG) en lugar de la cantidad de la pieza individual. Se debe revisar el proceso de carga en el índice `orders` de DocumentDB para corregir esta asignación de cantidad. DEPENDENCIA: SAP"
